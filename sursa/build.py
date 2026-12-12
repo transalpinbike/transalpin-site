@@ -429,7 +429,7 @@ slanic = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>peste 150</td><td>Limită de 300 de locuri, două manșe și finală pentru cei mai buni 150; lumină albă în față și roșie în spate, obligatorii</td></tr>
+<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Juganaru și Doina Țiței, care fusese a doua în 2013</td></tr>
 <tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Kelemen Arpad și Faoro Deborah</td></tr>
 </tbody>
 </table>
@@ -503,8 +503,8 @@ ocna = f'''
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Probe</th><th scope="col">Participanți</th></tr></thead>
 <tbody>
 <tr><td>a 6-a</td><td>29–30 septembrie 2018</td><td>Trail 42, 21, 10 km · MTB 120 min</td><td>peste 250</td></tr>
-<tr><td>a 5-a</td><td>10–11 iunie 2017</td><td>Trail 5, 10, 21 km · MTB 120 min</td><td>circa 300</td></tr>
-<tr><td>a 4-a</td><td>2 octombrie 2016</td><td>MTB 120 min</td><td>228 de cicliști</td></tr>
+<tr><td>a 5-a</td><td>10–11 iunie 2017</td><td>Trail 5 și 21 km · MTB 120 min</td><td>303: 191 la MTB, 80 la semimaraton, 32 la cros</td></tr>
+<tr><td>a 4-a</td><td>2 octombrie 2016</td><td>MTB 120 min</td><td>226 de înscriși, 212 la start</td></tr>
 <tr><td>a 3-a</td><td>16 mai 2015</td><td>MTB 120 min</td><td>peste 200 la start</td></tr>
 <tr><td>a 2-a</td><td>22 iunie 2014</td><td>MTB 120 min</td><td>peste 100 la start</td></tr>
 <tr><td>prima</td><td>26 mai 2013</td><td>MTB 120 min</td><td>181 de înscriși, 160 la start</td></tr>
@@ -520,6 +520,8 @@ ocna = f'''
 <div class="povesti" style="margin-top:24px">
 <div class="poveste"><h3>2013 · Ploaie și „extratereștri”</h3><p>La start au fost 160 de concurenți, în 6 categorii, iar Primăria a oferit premii de 7.100 lei. O ploaie torențială a transformat traseul de pe dealuri în noroi. Angajații salinei, văzându-i pe cei de elită urcând tunelul, au spus că merg mai repede decât microbuzele minei.</p></div>
 <div class="poveste"><h3>2014 · Prin Primărie</h3><p>Organizatorii au ținut secret până în ziua concursului că traseul trece chiar prin clădirea Primăriei, apoi peste scena evenimentului. Premiile au însumat 5.000 de lei, iar printre toți concurenții s-au tras la sorți două biciclete de munte.</p></div>
+<div class="poveste"><h3>2016 · A patra ediție</h3><p>Duminică, 2 octombrie, 212 cicliști au luat startul. Tura de 14–15 km avea 527 m diferență de nivel: 240 m în subteran, pe tunel, și restul pe dealurile de deasupra salinei. La finalul fiecărei ture, traseul trecea pe culoarele Primăriei.</p></div>
+<div class="poveste"><h3>2017 · Apare alergarea</h3><p>Pentru prima dată, sâmbăta a fost a alergătorilor: cros de 5 km și semimaraton de 21 km, ambele prin tunelurile minei. Primăria a oferit premii de aproape 14.400 lei, plus câte 1.000 de lei pentru cei mai buni la ambele probe, alergare și MTB. În loc de medalii, finișerii au primit suveniruri din sare.</p></div>
 <div class="poveste"><h3>2015 · Peste 200 la start</h3><p>Cei mai buni au făcut 4 ture în cele 120 de minute. Pe coborârea de pe dealuri se trecea de 60 km/h, iar pe tunel lumina era obligatorie. O parte din taxa de înscriere a mers către o cauză caritabilă, prin Asociația Salvează o Inimă.</p></div>
 </div>
 </section>
@@ -572,11 +574,11 @@ rezultate = f'''
 <h2>Călătorie între Cer și Pământ · Târgu Ocna</h2>
 <div class="tabel-cutie">
 <table>
-<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători MTB</th></tr></thead>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
 <tr><td>a 6-a</td><td>septembrie 2018</td><td>peste 250</td><td>Elite masculin: Bogdan Duca</td></tr>
-<tr><td>a 5-a</td><td>iunie 2017</td><td>circa 300, în două zile</td><td>—</td></tr>
-<tr><td>a 4-a</td><td>octombrie 2016</td><td>228 de cicliști</td><td>—</td></tr>
+<tr><td>a 5-a</td><td>iunie 2017</td><td>303: 191 la MTB, 80 la semimaraton, 32 la cros</td><td>MTB, Elite masculin: Duca Bogdan (4 ture) · Feminin: Fodor Emese · Semimaraton: Ciorescu Octavian, 1:32:17 · Cros 5 km: Maxim Tiberiu, 22:10</td></tr>
+<tr><td>a 4-a</td><td>octombrie 2016</td><td>226 de înscriși, 212 la start</td><td>General: Frunză Mihai, 2:14:43</td></tr>
 <tr><td>a 3-a</td><td>mai 2015</td><td>peste 200 la start</td><td>Elite masculin: Marius Petrache · Elite feminin: Fodor Emese</td></tr>
 <tr><td>a 2-a</td><td>iunie 2014</td><td>peste 100 la start</td><td>General masculin: Ferenc Ilyes · Feminin: Piringer Beata Adrienn</td></tr>
 <tr><td>prima</td><td>mai 2013</td><td>181 de înscriși, 160 la start</td><td>Elite masculin: Kelemen Arpad · Elite feminin: Piringer Beata · Open masculin: Dîrnescu Dorin · Open feminin: Săftiuc Ana</td></tr>
@@ -592,7 +594,7 @@ rezultate = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>februarie 2015</td><td>peste 150</td><td>—</td></tr>
+<tr><td>a 2-a</td><td>februarie 2015</td><td>300</td><td>General masculin: Răzvan Juganaru · Feminin: Doina Țiței</td></tr>
 <tr><td>prima</td><td>februarie 2013</td><td>249 la start</td><td>General masculin: Kelemen Arpad · Feminin: Faoro Deborah</td></tr>
 </tbody>
 </table>
