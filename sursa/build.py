@@ -1,6 +1,6 @@
 """Generează paginile site-ului transalpin.ro în folderul ../site.
 Paginile au antet, subsol și banner comune; conținutul fiecărei pagini e mai jos."""
-import os, html
+import os, html, hashlib
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 DOMENIU = 'https://transalpin.ro'
@@ -8,6 +8,11 @@ FB_ASOC = 'https://www.facebook.com/TransAlpinBikeMarathon'
 FB_SALINE = 'https://www.facebook.com/Calatorie'
 YOUTUBE = 'https://www.youtube.com/@TransAlpinBike'
 EMAIL = 'contact@transalpin.ro'
+
+def _ver(nume):
+    with open(os.path.join(OUT, 'assets', nume), 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+V_CSS, V_JS = _ver('site.css'), _ver('site.js')
 
 MENIU = [
     ('/despre/', 'Despre noi'),
@@ -88,8 +93,8 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
+<script src="/assets/site.js?v={V_JS}" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
