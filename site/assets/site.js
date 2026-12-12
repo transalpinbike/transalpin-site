@@ -106,7 +106,7 @@
   }
   function porneste() {
     if (timer || opritDeVizitator) return;
-    timer = setInterval(function () { arata(curent + 1); }, 6000);
+    timer = setInterval(function () { arata(curent + 1); }, 3000);
   }
   function opreste() { clearInterval(timer); timer = null; }
   function seteazaPauza(oprit) {
