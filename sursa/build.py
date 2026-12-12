@@ -169,7 +169,7 @@ acasa = f'''
 <div class="card-text">
 <p class="supratitlu">Rânca, Munții Parâng · 2011–2013</p>
 <h3>TransAlpin Bike Marathon</h3>
-<p>Cel mai înalt maraton MTB din țară: 55 km și peste 2.000 m diferență de nivel, până la 2.171 m pe creastă. Trasee Marathon, Classic și Family.</p>
+<p>Cel mai înalt maraton MTB din țară: 50 km și peste 2.000 m diferență de nivel, până la 2.171 m pe creastă. Trasee Marathon, Classic și Family.</p>
 <a class="mai-mult" href="/maraton-ranca/">Istoricul concursului →</a>
 </div>
 </article>
@@ -262,7 +262,7 @@ despre = f'''
 <p>Primul concurs a fost TransAlpin Bike Marathon, pe 14 august 2011, la Rânca, în Munții Parâng, cu sprijinul Salvamont Gorj. Pregătirile au durat șapte luni și a muncit la ele toată familia. La start au fost aproape 250 de înscriși, iar pe creastă i-a prins o furtună cu fulgere. Am oprit cursa la Vârful Păpușa, iar oamenii Salvamont au verificat că nu mai rămăsese nimeni pe munte.</p>
 <p>Maratonul a mai avut două ediții, în 2012 și 2013, cu traseul refăcut și cu tot mai mulți participanți. Fiecare se încheia cu tocană la ceaun, premiere și diplome pentru toți cei care terminau cursa.</p>
 <p>Ideea concursurilor din saline a venit în 2012, la o vizită în Salina Slănic Prahova. Împreună cu SALROM, pe 24 februarie 2013, am organizat acolo primul concurs de mountain bike ținut într-o salină din România. În același an a pornit și Călătorie între Cer și Pământ, la Târgu Ocna, unde traseul iese din salină, urcă pe dealuri și trece chiar prin clădirea Primăriei. Concursul a avut șase ediții până în 2018, iar din 2017 a avut și probe de alergare.</p>
-<p>Între 2019 și 2021 activitatea s-a oprit din cauza pandemiei. Ediția din mai 2022 a fost anunțată, dar nu s-a mai putut ține.</p>
+<p>Între 2019 și 2021 activitatea s-a oprit din cauza pandemiei.</p>
 </div>
 <figure>
 {img('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului, la prima ediție', 'rotunjit', mic=False)}
@@ -325,7 +325,7 @@ ranca = f'''
 <section class="cutie" aria-label="Traseul în cifre">
 <ul class="cifre">
 <li><strong>2.171 m</strong><span>cel mai înalt punct al traseului</span></li>
-<li><strong>55 km</strong><span>traseul Marathon</span></li>
+<li><strong>50 km</strong><span>traseul Marathon, în 2013</span></li>
 <li><strong>+2.000 m</strong><span>diferență de nivel la Marathon, în 2013</span></li>
 <li class="accent"><strong>3 trasee</strong><span>Marathon, Classic și Family</span></li>
 </ul>
@@ -334,8 +334,9 @@ ranca = f'''
 <section class="cutie sectiune doua" style="padding-top:16px">
 <div>
 <h2>Traseele</h2>
-<p><strong>Marathon</strong> — 55 km și peste 2.000 m urcare, cu trecere pe creastă până la 2.171 m.</p>
-<p><strong>Classic</strong> — 30–35 km și circa 1.200 m urcare, pentru cei care vor o zi grea, dar nu atât de lungă.</p>
+<p><strong>Marathon</strong> — 50 km în 2013, cu peste 2.000 m urcare și trecere pe creastă până la 2.171 m.</p>
+<p><strong>Classic</strong> — 36 km în 2013, cu urcare doar până la 1.600 m, în Rânca: o zi grea, dar nu atât de lungă.</p>
+<p class="text-gri">Traseul avea profil în V: spre deosebire de alte maratoane, întâi cobori, apoi urci. Coborârea ținea vreo 16 km prin păduri și poteci, până aproape de Peștera Muierilor, unde se încheia cu o porțiune de trepte. Apoi drumul urca, la Classic înapoi spre Rânca, iar la Marathon până pe platoul Parângului.</p>
 <p><strong>Family</strong> — 10–11 km, pentru un părinte și un copil sub 14 ani, care pedalează împreună.</p>
 <p class="text-gri">Clasamentele se făceau pe categorii de vârstă, după regulamentul Federației Române de Ciclism. Cronometrajul a fost electronic, cu cip, iar în 2013 am avut și urmărire în direct.</p>
 </div>
@@ -349,7 +350,7 @@ ranca = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigător Marathon</th><th scope="col">Câștigător Classic</th></tr></thead>
 <tbody>
-<tr><td>a 3-a</td><td>duminică, 11 august 2013</td><td>246 de înscriși</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
+<tr><td>a 3-a</td><td>duminică, 11 august 2013</td><td>246 de înscriși, 234 la start, 202 la sosire</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
 <tr><td>a 2-a</td><td>duminică, 12 august 2012</td><td>175 de înscriși</td><td>Marius Petrache, 3:08:57</td><td>Norbert Szentes, 2:04:45</td></tr>
 <tr><td>prima</td><td>duminică, 14 august 2011</td><td>248 de înscriși</td><td>Marian Frunzeanu, 3:09:00</td><td>Bogdan Vlad, 2:00:52</td></tr>
 </tbody>
@@ -364,7 +365,7 @@ ranca = f'''
 <div class="povesti" style="margin-top:24px">
 <div class="poveste"><h3>2011 · Furtuna de pe creastă</h3><p>La scurt timp după start, un fulger a lovit chiar zona traseului din golul alpin. Am oprit cursa la Vârful Păpușa și l-am anunțat acolo pe primul sosit, Marian Frunzeanu, că a câștigat. Salvamont Gorj i-a ajutat pe concurenții prinși pe munte.</p></div>
 <div class="poveste"><h3>2012 · Traseul refăcut</h3><p>Am scos coborârea spre Peștera Muierii, pe care în 2011 aproape nimeni n-o putuse face pe bicicletă, și urcarea cu bicicleta împinsă de la finalul traseului Classic. Am pregătit și o variantă pentru vreme rea.</p></div>
-<div class="poveste"><h3>2013 · Cel mai înalt concurs din țară</h3><p>Start la 1.600 m și creasta la 2.171 m. Pe platoul Parângului erau 8°C, iar jos, în vale, până la 30°C. Dacia a fost mașina oficială a concursului.</p></div>
+<div class="poveste"><h3>2013 · De la 30°C la 8°C</h3><p>La start au fost 234 de cicliști, iar 202 au ajuns la sosire. Jos, lângă Peștera Muierilor, erau în jur de 30°C, iar pe platoul Parângului doar 8°C, cu ploaie pe urcare. Cei de elită au terminat în 2–3 ore. Ultimul concurent a trecut linia după 7 ore și 41 de minute, dar a terminat.</p></div>
 </div>
 </section>
 
@@ -412,8 +413,9 @@ slanic = f'''
 <section class="cutie sectiune doua" style="padding-top:16px">
 <div>
 <h2>Cum se desfășura</h2>
-<p>Concurenții coborau organizat, pe bicicletă, pe spirala de acces de 3,1 km, o zonă închisă publicului. Jos, în sala Unirea, traseul avea ture de circa 3 km și câștiga cine făcea cele mai multe ture în timpul dat.</p>
-<p>Pentru că în salină sunt mereu 12°C, concursul se ținea în plină iarnă, în februarie. Fiecare concurent putea lua gratuit un însoțitor în mină, iar elevii școlii din Slănic au fost invitați să privească.</p>
+<p>Concurenții coborau organizat, pe bicicletă, pe tunelul de acces în spirală, lung de circa 3 km și închis în mod normal publicului. Jos, tura avea 3 km: 2 km prin sala Unirea, printre lumini, reflectoare și muzică, și încă 1 km pe tunelul de exploatare spre mina industrială, deschis special pentru concurs. Fiecare tură aducea 25 m diferență de nivel.</p>
+<p>Pentru că sala e închisă, concurenții erau împărțiți în două manșe, iar cei mai buni se calificau în finală. Câștiga cine făcea cele mai multe ture în timpul dat. La final, cine nu urca cu liftul putea ieși din mină tot pe bicicletă: 3 km la deal.</p>
+<p>Pentru că în salină sunt mereu 12°C și nu e noroi, concursul se ținea în plină iarnă, în februarie. În 2013, afară erau 5°C și ploaie măruntă, iar jos se pedala ca vara. Fiecare concurent putea lua gratuit un însoțitor în mină, iar elevii școlii din Slănic au fost invitați să privească, cu trompete și fluiere pentru încurajat.</p>
 <h3 style="margin-top:32px">De unde a pornit ideea</h3>
 <p>În 2012, la o vizită în salină, Paul Drăgan l-a întrebat pe un angajat dacă se poate coborî și altfel decât cu liftul. Așa a început colaborarea cu SALROM, din care au ieșit concursurile din saline.</p>
 </div>
@@ -427,8 +429,8 @@ slanic = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>peste 150</td><td>Limită de 300 de locuri; validarea numerelor, sâmbătă seara, în parcarea salinei</td></tr>
-<tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>circa 150</td><td>Primul concurs MTB într-o salină din România, filmat de Digi Sport</td></tr>
+<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>peste 150</td><td>Limită de 300 de locuri, două manșe și finală pentru cei mai buni 150; lumină albă în față și roșie în spate, obligatorii</td></tr>
+<tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Kelemen Arpad și Faoro Deborah</td></tr>
 </tbody>
 </table>
 </div>
@@ -455,7 +457,7 @@ ocna = f'''
 <section class="intunecat">
 <div class="cutie antet-pagina antet-concurs">
 <div>
-<p class="supratitlu">Târgu Ocna, Bacău · Mina Trotuș · 7 ediții</p>
+<p class="supratitlu">Târgu Ocna, Bacău · Mina Trotuș · 6 ediții, 2013–2018</p>
 <h1>Călătorie între Cer și Pământ</h1>
 <p class="introducere text-gri">Singurul cross-country din țară care trece și la suprafață, și în subteran. Pleci din Piața Primăriei, cobori 240 m prin tunelul minei, urci pe dealuri până la 533 m și revii în oraș. Tura are 15 km.</p>
 </div>
@@ -500,17 +502,25 @@ ocna = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Probe</th><th scope="col">Participanți</th></tr></thead>
 <tbody>
-<tr><td>a 7-a</td><td>28–29 mai 2022</td><td>Trail 42, 21, 10 km · MTB 120 min</td><td class="anulat">Anulată</td></tr>
 <tr><td>a 6-a</td><td>29–30 septembrie 2018</td><td>Trail 42, 21, 10 km · MTB 120 min</td><td>peste 250</td></tr>
 <tr><td>a 5-a</td><td>10–11 iunie 2017</td><td>Trail 5, 10, 21 km · MTB 120 min</td><td>circa 300</td></tr>
 <tr><td>a 4-a</td><td>2 octombrie 2016</td><td>MTB 120 min</td><td>228 de cicliști</td></tr>
-<tr><td>a 3-a</td><td>16 mai 2015</td><td>MTB 120 min</td><td>peste 100</td></tr>
-<tr><td>a 2-a</td><td>22 iunie 2014</td><td>MTB 120 min</td><td>peste 170 de cicliști</td></tr>
-<tr><td>prima</td><td>26 mai 2013</td><td>MTB 120 min</td><td>181 de înscriși</td></tr>
+<tr><td>a 3-a</td><td>16 mai 2015</td><td>MTB 120 min</td><td>peste 200 la start</td></tr>
+<tr><td>a 2-a</td><td>22 iunie 2014</td><td>MTB 120 min</td><td>peste 100 la start</td></tr>
+<tr><td>prima</td><td>26 mai 2013</td><td>MTB 120 min</td><td>181 de înscriși, 160 la start</td></tr>
 </tbody>
 </table>
 </div>
 <p class="mic text-gri" style="margin-top:12px">Organizator oficial: SALROM — Societatea Națională a Sării, cu sprijinul Primăriei Târgu Ocna și al Asociației Sportive TransAlpin Bike.</p>
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Ediție cu ediție</h2>
+<div class="povesti" style="margin-top:24px">
+<div class="poveste"><h3>2013 · Ploaie și „extratereștri”</h3><p>La start au fost 160 de concurenți, în 6 categorii, iar Primăria a oferit premii de 7.100 lei. O ploaie torențială a transformat traseul de pe dealuri în noroi. Angajații salinei, văzându-i pe cei de elită urcând tunelul, au spus că merg mai repede decât microbuzele minei.</p></div>
+<div class="poveste"><h3>2014 · Prin Primărie</h3><p>Organizatorii au ținut secret până în ziua concursului că traseul trece chiar prin clădirea Primăriei, apoi peste scena evenimentului. Premiile au însumat 5.000 de lei, iar printre toți concurenții s-au tras la sorți două biciclete de munte.</p></div>
+<div class="poveste"><h3>2015 · Peste 200 la start</h3><p>Cei mai buni au făcut 4 ture în cele 120 de minute. Pe coborârea de pe dealuri se trecea de 60 km/h, iar pe tunel lumina era obligatorie. O parte din taxa de înscriere a mers către o cauză caritabilă, prin Asociația Salvează o Inimă.</p></div>
 </div>
 </section>
 
@@ -532,7 +542,7 @@ ocna = f'''
 </section>
 '''
 PAGINI.append(pagina('/targu-ocna/', 'Călătorie între Cer și Pământ — Târgu Ocna',
-    'Călătorie între Cer și Pământ, Târgu Ocna: tura de 15 km trece la suprafață și prin Mina Trotuș, la 240 m adâncime. MTB 120 de minute și trail run. Edițiile 2013–2022.',
+    'Călătorie între Cer și Pământ, Târgu Ocna: tura de 15 km trece la suprafață și prin Mina Trotuș, la 240 m adâncime. MTB 120 de minute și trail run. Edițiile 2013–2018.',
     ocna, '/targu-ocna/', og='tunel-trotus-2014'))
 
 # ---------------------------------------------------------------- Rezultate
@@ -549,7 +559,7 @@ rezultate = f'''
 <table>
 <thead><tr><th scope="col">An</th><th scope="col">Participanți</th><th scope="col">Marathon</th><th scope="col">Classic</th></tr></thead>
 <tbody>
-<tr><td>2013</td><td>246 de înscriși · 45 clasați la Marathon, 118 la Classic, 16 echipe Family</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
+<tr><td>2013</td><td>246 de înscriși, 234 la start, 202 la sosire · 45 clasați la Marathon, 118 la Classic, 16 echipe Family</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
 <tr><td>2012</td><td>175 de înscriși · 32 clasați la Marathon, 86 la Classic, plus Family</td><td>Marius Petrache, 3:08:57</td><td>Norbert Szentes, 2:04:45</td></tr>
 <tr><td>2011</td><td>248 de înscriși · 36 clasați la Marathon, 106 la Classic, plus Family</td><td>Marian Frunzeanu, 3:09:00</td><td>Bogdan Vlad, 2:00:52</td></tr>
 </tbody>
@@ -562,15 +572,14 @@ rezultate = f'''
 <h2>Călătorie între Cer și Pământ · Târgu Ocna</h2>
 <div class="tabel-cutie">
 <table>
-<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigător MTB</th></tr></thead>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători MTB</th></tr></thead>
 <tbody>
-<tr><td>a 7-a</td><td>mai 2022</td><td class="anulat">Anulată</td><td>—</td></tr>
-<tr><td>a 6-a</td><td>septembrie 2018</td><td>peste 250</td><td>—</td></tr>
+<tr><td>a 6-a</td><td>septembrie 2018</td><td>peste 250</td><td>Elite masculin: Bogdan Duca</td></tr>
 <tr><td>a 5-a</td><td>iunie 2017</td><td>circa 300, în două zile</td><td>—</td></tr>
 <tr><td>a 4-a</td><td>octombrie 2016</td><td>228 de cicliști</td><td>—</td></tr>
-<tr><td>a 3-a</td><td>mai 2015</td><td>peste 100</td><td>—</td></tr>
-<tr><td>a 2-a</td><td>iunie 2014</td><td>peste 170 de cicliști</td><td>Ilieș Ferencz</td></tr>
-<tr><td>prima</td><td>mai 2013</td><td>181 de înscriși</td><td>—</td></tr>
+<tr><td>a 3-a</td><td>mai 2015</td><td>peste 200 la start</td><td>Elite masculin: Marius Petrache · Elite feminin: Fodor Emese</td></tr>
+<tr><td>a 2-a</td><td>iunie 2014</td><td>peste 100 la start</td><td>General masculin: Ferenc Ilyes · Feminin: Piringer Beata Adrienn</td></tr>
+<tr><td>prima</td><td>mai 2013</td><td>181 de înscriși, 160 la start</td><td>Elite masculin: Kelemen Arpad · Elite feminin: Piringer Beata · Open masculin: Dîrnescu Dorin · Open feminin: Săftiuc Ana</td></tr>
 </tbody>
 </table>
 </div>
@@ -581,10 +590,10 @@ rezultate = f'''
 <h2>Călătorie spre Centrul Pământului · Slănic Prahova</h2>
 <div class="tabel-cutie">
 <table>
-<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th></tr></thead>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>februarie 2015</td><td>peste 150</td></tr>
-<tr><td>prima</td><td>februarie 2013</td><td>circa 150</td></tr>
+<tr><td>a 2-a</td><td>februarie 2015</td><td>peste 150</td><td>—</td></tr>
+<tr><td>prima</td><td>februarie 2013</td><td>249 la start</td><td>General masculin: Kelemen Arpad · Feminin: Faoro Deborah</td></tr>
 </tbody>
 </table>
 </div>
@@ -661,22 +670,12 @@ parteneri = f'''
 <section class="cutie antet-pagina">
 <p class="supratitlu">Parteneri și presă</p>
 <h1>Alături de noi, de-a lungul anilor</h1>
-<p class="introducere text-gri">Concursurile noastre n-ar fi existat fără instituțiile, firmele și redacțiile de mai jos. Le mulțumim tuturor.</p>
+<p class="introducere text-gri">Concursurile noastre n-ar fi existat fără instituțiile și redacțiile de mai jos. Le mulțumim tuturor.</p>
 </section>
 
 <section class="cutie" style="padding-bottom:48px">
 <h2>Parteneri instituționali</h2>
 {etichete(['SALROM — Societatea Națională a Sării', 'Primăria Târgu Ocna', 'Consiliul Județean Gorj', 'Salvamont Gorj', 'Primăria Baia de Fier', 'Inspectoratul de Poliție Județean Gorj', 'Poliția Târgu Ocna', 'IGSU', 'Jandarmeria Montană', 'Federația Română de Ciclism', 'Federația Română de Atletism'])}
-</section>
-
-<section class="alb">
-<div class="cutie sectiune">
-<h2>Sponsori</h2>
-<h3 style="margin-top:24px">TransAlpin Bike Marathon, Rânca 2011–2013</h3>
-{etichete(['Dacia', 'Vittel', 'Corny', 'Haribo', 'High5', 'Heineken', 'Ciuc Radler', 'Sony', 'King Oscar', 'Chio Chips', 'True Energy', 'Giant România', 'BikeXpert', 'Moș Ion Roată', 'Nutricult', 'Artego Târgu Jiu', 'Grupul Anna Târgu Jiu', 'Casa Montana Rânca', 'Pensiunea Panoramic', 'Cabana Teleski', 'Pensiunea Ina', 'IMB Broker', 'iStickIt'])}
-<h3 style="margin-top:32px">Concursurile din saline, 2013–2018</h3>
-{etichete(['Giant', 'PowerBar', 'Garrone', 'Isostar', 'Gold Nutrition', 'Ciuc Radler Zero', 'BikeXpert', 'Himalaya', '720armour', 'Mobility Shop', 'Cyberguard'])}
-</div>
 </section>
 
 <section class="cutie sectiune">
@@ -686,7 +685,7 @@ parteneri = f'''
 </section>
 '''
 PAGINI.append(pagina('/parteneri/', 'Parteneri și presă',
-    'Partenerii instituționali, sponsorii și partenerii media ai concursurilor TransAlpin Bike, din 2011 până în 2018.',
+    'Partenerii instituționali și partenerii media ai concursurilor TransAlpin Bike, din 2011 până în 2018.',
     parteneri, '/parteneri/'))
 
 # ---------------------------------------------------------------- Contact
