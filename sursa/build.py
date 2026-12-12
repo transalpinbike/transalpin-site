@@ -7,7 +7,7 @@ DOMENIU = 'https://transalpin.ro'
 FB_ASOC = 'https://www.facebook.com/TransAlpinBikeMarathon'
 FB_SALINE = 'https://www.facebook.com/Calatorie'
 YOUTUBE = 'https://www.youtube.com/@TransAlpinBike'
-EMAIL = 'transalpinbike@yahoo.com'
+EMAIL = 'contact@transalpin.ro'
 
 MENIU = [
     ('/despre/', 'Despre noi'),
