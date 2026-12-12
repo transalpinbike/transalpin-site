@@ -99,7 +99,7 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
 <header class="cutie antet">
-<a class="sigla" href="/" aria-label="TransAlpin Bike, prima pagină">{SIGLA}<span>TransAlpin Bike</span></a>
+<a class="sigla" href="/"><img src="/assets/img/transalpin-logo.png" alt="TransAlpin" width="142" height="64"></a>
 <nav class="meniu meniu-desktop" aria-label="Meniu principal"><ul>{meniu}</ul></nav>
 <details class="meniu meniu-mobil"><summary>Meniu</summary><nav aria-label="Meniu principal"><ul>{meniu}</ul></nav></details>
 </header>
@@ -441,7 +441,7 @@ ranca = f'''
 {clip('vS0vwGPm-rY', 'Spot Kiss FM — TransAlpin Bike Marathon 2012', 'ranca-marcaj-2013', 'Marcaj de traseu pe creasta Parângului', 'Spotul radio pentru ediția 2012')}
 </section>
 
-{clipuri([('s61-0QIQ6a4', 'TransAlpin Bike Marathon 2012, Rânca', 'ranca-2011', 'Pluton pe platoul de sub creastă', '2012 · Bike Reaction'), ('IzScjjUU-64', 'TransAlpin Bike Marathon Rânca 2013', 'ranca-pluton-2013', 'Pluton la urcare', '2013 · TriXBike Team'), ('SIpgeonGV9o', 'TransAlpin Bike Marathon 2013, Rânca', 'ranca-marcaj-2013', 'Marcaj pe creasta Parângului', '2013 · Ionuț Bornoiu')], 'Clipuri de la concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
+{clipuri([('ch_T8Ne3IK4', 'Transalpin Bike Marathon 2011', 'r-hcampian-2011-start-ranca', 'Plutonul la start, pe pârtia din Rânca', '2011 · Revista Mbike'), ('s61-0QIQ6a4', 'TransAlpin Bike Marathon 2012, Rânca', 'ranca-2011', 'Pluton pe platoul de sub creastă', '2012 · Bike Reaction'), ('IzScjjUU-64', 'TransAlpin Bike Marathon Rânca 2013', 'ranca-pluton-2013', 'Pluton la urcare', '2013 · TriXBike Team'), ('SIpgeonGV9o', 'TransAlpin Bike Marathon 2013, Rânca', 'ranca-marcaj-2013', 'Marcaj pe creasta Parângului', '2013 · Ionuț Bornoiu')], 'Clipuri de la concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="cutie sectiune" style="padding-top:0">
 <h2>Fotografii</h2>
 <h3 style="margin-top:24px">2011 · prima ediție</h3>
@@ -790,6 +790,7 @@ galerie = f'''
 {clip('Go3didMkpVw', 'Teaser Călătorie între Cer și Pământ 2013', 'video-targu-ocna-2013', 'Cicliști în galeria salinei', 'Târgu Ocna 2013 · teaser')}
 {clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Salina Slănic Prahova')}
 {clip('RaiQMmwF7DA', 'Recunoaștere traseu TransAlpin Bike Marathon 2013', 'ranca-pluton-2013', 'Pluton la urcare', 'Rânca 2013 · recunoașterea traseului')}
+{clip('ch_T8Ne3IK4', 'Transalpin Bike Marathon 2011', 'r-hcampian-2011-start-ranca', 'Plutonul la start, pe pârtia din Rânca', 'Rânca 2011 · Revista Mbike')}
 {clip('a33J-0-nEX4', 'Călătorie între Cer și Pământ 2017 — prezentare RECcreativ', 'tunel-trotus-2018', 'Concurent în tunel', 'Târgu Ocna 2017 · RECcreativ')}
 {clip('qz2qcEdkzvE', 'Călătorie între Cer și Pământ 2015 — prezentare RECcreativ', 'start-primarie-2014', 'Startul din Piața Primăriei', 'Târgu Ocna 2015 · RECcreativ')}
 {clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Slănic 2015 · RECcreativ')}

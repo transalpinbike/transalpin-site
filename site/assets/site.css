@@ -47,7 +47,8 @@ a:hover{color:var(--rosu-inchis)}
 /* Antet */
 .antet{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
 .sigla{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cerneala);min-height:44px}
-.sigla span{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.sigla img{display:block;height:64px;width:auto}
+@media (max-width:720px){.sigla img{height:44px}}
 .meniu ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 22px}
 .meniu a{display:inline-flex;align-items:center;min-height:44px;color:var(--cerneala);text-decoration:none;font-size:15px;font-weight:600}
 .meniu a:hover{color:var(--rosu)}
