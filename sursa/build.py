@@ -380,10 +380,33 @@ ranca = f'''
 <section class="cutie sectiune">
 <h2>Trei ediții, trei povești</h2>
 <div class="povesti" style="margin-top:24px">
-<div class="poveste"><h3>2011 · Furtuna de pe creastă</h3><p>La scurt timp după start, un fulger a lovit chiar zona traseului din golul alpin. Am oprit cursa la Vârful Păpușa și l-am anunțat acolo pe primul sosit, Marian Frunzeanu, că a câștigat. Salvamont Gorj i-a ajutat pe concurenții prinși pe munte.</p></div>
+<div class="poveste"><h3>2011 · Furtuna de pe creastă</h3><p>La scurt timp după start, un fulger a lovit chiar zona traseului din golul alpin. Am oprit cursa la Vârful Păpușa și l-am anunțat acolo pe primul sosit, Marian Frunzeanu, că a câștigat. Salvamont Gorj i-a ajutat pe concurenții prinși pe munte. <a href="#t-stana">Povestea de la stână →</a></p></div>
 <div class="poveste"><h3>2012 · Traseul refăcut</h3><p>Am scos coborârea spre Peștera Muierii, pe care în 2011 aproape nimeni n-o putuse face pe bicicletă, și urcarea cu bicicleta împinsă de la finalul traseului Classic. Am pregătit și o variantă pentru vreme rea.</p></div>
 <div class="poveste"><h3>2013 · De la 30°C la 8°C</h3><p>La start au fost 234 de cicliști, iar 202 au ajuns la sosire. Jos, lângă Peștera Muierilor, erau în jur de 30°C, iar pe platoul Parângului doar 8°C, cu ploaie pe urcare. Cei de elită au terminat în 2–3 ore. Ultimul concurent a trecut linia după 7 ore și 41 de minute, dar a terminat.</p></div>
 </div>
+</section>
+
+<section class="cutie sectiune" aria-labelledby="t-stana" style="padding-top:0">
+<p class="supratitlu">14 august 2011 · prima ediție</p>
+<h2 id="t-stana">Furtuna și focul de la stână</h2>
+<div class="doua" style="margin-top:24px">
+<div>
+<p>Prima ediție a pornit de pe pârtia de schi din Rânca. Cicliștii au urcat spre releu, au coborât pe o potecă tehnică spre Peștera Muierii, au trecut pe la primul punct de alimentare și au început urcarea lungă înapoi spre creastă, de la vreo 500 de metri până pe la 2.200 de metri.</p>
+<p>Aproape de al doilea punct de alimentare a venit furtuna: tunete, o ploaie zdravănă, apoi grindină măruntă, cu fulgere de jur împrejur. Concurenții s-au strâns lângă ATV-urile Salvamont, înveliți în folii izotermice aurii.</p>
+<p>Carlos, salvamontistul de acolo, i-a trimis câteva sute de metri mai jos, la o stână. Ciobanii aveau deja focul aprins și i-au primit înăuntru. Acolo, uzi și înfrigurați, cicliștii au stat cam două ore la căldură, cu povești și glume, până s-a potolit vremea.</p>
+<p>Noi am oprit cursa și am mutat sosirea la al doilea punct de alimentare. Cei care trecuseră de el înainte de furtună și-au păstrat timpii. Cei adăpostiți au fost clasați după ei, în ordinea în care ajunseseră, la 30 de secunde unul de altul. După ploaie, vreo 14 cicliști au urcat totuși împreună până pe creastă, de plăcere. Ziua s-a încheiat jos, cu pastramă de oaie și mămăligă cu brânză.</p>
+<p class="mic text-gri">Povestea completă, spusă de un concurent: <a href="https://hcampian.blogspot.com/2011/08/oraj-foc-de-tabara-si-prietenie-la.html" rel="noopener">„Oraj, foc de tabără și prietenie”, pe blogul lui Horațiu Câmpian →</a></p>
+</div>
+{figura('stana-2011-focul', 'Cicliști în jurul focului, în stâna de pe munte', 'Focul din stână · Arhiva TransAlpin Bike, 2011', mic=False)}
+</div>
+<div class="galerie" style="margin-top:32px">
+{figura('stana-2011-folii-atv', 'Concurenți înveliți în folii izotermice, lângă un ATV Salvamont', 'Adăpost lângă ATV-ul Salvamont')}
+{figura('stana-2011-folii-grup', 'Grup de cicliști înveliți într-o folie aurie, sub brazi, în ploaie', 'La al doilea punct de alimentare')}
+{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână, cu bicicletele sprijinite de perete', 'Sosirea la stână')}
+{figura('stana-2011-in-stana', 'Cicliști zâmbind, la căldură, în stâna ciobanilor', 'La căldură, în stână')}
+{figura('stana-2011-plecarea', 'Cicliștii se pregătesc de plecare după ploaie, pe drumul forestier', 'După ploaie')}
+</div>
+<p class="mic text-gri" style="margin-top:12px">Fotografii din arhiva asociației, 2011.</p>
 </section>
 
 <section class="cutie sectiune doua" style="padding-top:0">
@@ -670,6 +693,9 @@ galerie = f'''
 <section class="cutie" style="padding-bottom:56px">
 <h2>TransAlpin Bike Marathon · Rânca</h2>
 <div class="galerie">
+{figura('stana-2011-focul', 'Cicliști în jurul focului, în stâna de pe munte', 'Focul din stână · 2011')}
+{figura('stana-2011-folii-grup', 'Cicliști înveliți în folie aurie, în ploaie', 'Furtuna de pe creastă · 2011')}
+{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână', 'Sosirea la stână · 2011')}
 {figura('ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Foto Petruț Floroiu · 2013')}
 {figura('ranca-marcaj-2013', 'Marcaj pe creasta Parângului', 'Foto Dragoș Constantin · 2013')}
 {figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011')}
