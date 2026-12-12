@@ -302,7 +302,7 @@ despre = f'''
 <section class="cutie sectiune doua">
 <div>
 <h2>Cine suntem</h2>
-<p>Asociația a fost înființată de Paul Drăgan, care organizează de atunci toate concursurile noastre. Alături de noi au fost, an de an, voluntari, Salvamont Gorj, cronometrorii, fotografii și partenerii care ne-au deschis porțile salinelor.</p>
+<p>Asociația a fost înființată de Paul, care organizează de atunci toate concursurile noastre. Alături de noi au fost, an de an, voluntari, Salvamont Gorj, cronometrorii, fotografii și partenerii care ne-au deschis porțile salinelor.</p>
 <p>Am avut și o echipă de triatlon în ștafetă: în 2012 a urcat pe podium, pe locul 3, la competiția „Fără Asfalt” de la 2 Mai.</p>
 <p><a href="/parteneri/">Partenerii noștri de-a lungul anilor →</a></p>
 </div>
@@ -458,7 +458,7 @@ slanic = f'''
 <p>Pentru că sala e închisă, concurenții erau împărțiți în două manșe, iar cei mai buni se calificau în finală. Câștiga cine făcea cele mai multe ture în timpul dat. La final, cine nu urca cu liftul putea ieși din mină tot pe bicicletă: 3 km la deal.</p>
 <p>Pentru că în salină sunt mereu 12°C și nu e noroi, concursul se ținea în plină iarnă, în februarie. În 2013, afară erau 5°C și ploaie măruntă, iar jos se pedala ca vara. Fiecare concurent putea lua gratuit un însoțitor în mină, iar elevii școlii din Slănic au fost invitați să privească, cu trompete și fluiere pentru încurajat.</p>
 <h3 style="margin-top:32px">De unde a pornit ideea</h3>
-<p>În 2012, la o vizită în salină, Paul Drăgan l-a întrebat pe un angajat dacă se poate coborî și altfel decât cu liftul. Așa a început colaborarea cu SALROM, din care au ieșit concursurile din saline.</p>
+<p>În 2012, la o vizită în salină, Paul l-a întrebat pe un angajat dacă se poate coborî și altfel decât cu liftul. Așa a început colaborarea cu SALROM, din care au ieșit concursurile din saline.</p>
 </div>
 {clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Clipul concursului din Salina Slănic Prahova')}
 </section>
@@ -471,6 +471,21 @@ slanic = f'''
 {clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Ediția 2015 · film RECcreativ')}
 </section>
 
+<section class="cutie sectiune" aria-labelledby="t-raport-2015" style="padding-top:0">
+<p class="supratitlu">22 februarie 2015 · raport de cursă</p>
+<h2 id="t-raport-2015">Pe sare, cu frânele la limită</h2>
+<div class="doua" style="margin-top:24px">
+<div>
+<p>Pentru a doua ediție am refăcut traseul. Tura avea cam 3,5 km și trecea prin sala Unirea și prin tunelurile industriale, închise turiștilor tot restul anului. Diferența de nivel era mică, vreo 40 de metri, dar fiecare manșă dura o oră, iar cei mai mulți concurenți au făcut 7 ture.</p>
+<p>Traseul părea plat și ușor. Sarea de pe jos, lucioasă ca gheața, l-a făcut însă tehnic: în viraje stăteai cuminte în spatele celui din față, iar pe linia dreaptă trăgeai cât te țineau picioarele. Cine tăia virajul aluneca pe loc. Am adăugat și urcarea „La Cruce”, cu 12 metri în plus, un sens giratoriu strâmt și o revenire în ac de păr, luată din viteză, la coborâre.</p>
+<p>În sala Unirea erau muzică, reflectoare, scena, corturile echipelor și spectatori. Pe tunel, în semiîntuneric și aer sărat, rămâneai singur cu adversarii, până sus, după două etaje de spirală. Am anunțat de nenumărate ori că se alunecă, așa că au fost puține căzături.</p>
+<p>Au fost 300 de concurenți, împărțiți în două manșe de câte 150. Cei mai buni 75 de băieți și 5 fete au mers în finală. Au câștigat Răzvan Jugănaru și Doina Țiței.</p>
+<p class="mic text-gri">Raportul complet, scris de Dan Mazilu: <a href="https://freerider.ro/noutati/stiri-evenimente/raport-de-cursa-calatorie-spre-centrul-pamantului-84014" rel="noopener">„Raport de cursă – Călătorie spre Centrul Pământului”, pe FreeRider.ro →</a></p>
+</div>
+{figura('slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Foto Cristian Vasile · 2015', mic=False)}
+</div>
+</section>
+
 {clipuri([('AXQsWFnJjQE', 'Călătorie spre Centrul Pământului, februarie 2013 — FreeRider', 'slanic-start-2013', 'Startul primei ediții', '2013 · FreeRider'), ('PJjWnYQKsV8', 'Călătorie spre Centrul Pământului, Slănic, 2013', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', '2013 · Bike Reaction'), ('p9SrQj38tQs', 'Călătorie spre Centrul Pământului 2013', 'slanic-start-2015', 'Plutonul la start', '2013 · Xbikers')], 'Prima ediție, filmată de concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="alb">
 <div class="cutie sectiune">
@@ -479,7 +494,7 @@ slanic = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Juganaru și Doina Țiței, care fusese a doua în 2013</td></tr>
+<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Jugănaru și Doina Țiței, care fusese a doua în 2013</td></tr>
 <tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Kelemen Arpad și Faoro Deborah</td></tr>
 </tbody>
 </table>
@@ -646,7 +661,7 @@ rezultate = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>februarie 2015</td><td>300</td><td>General masculin: Răzvan Juganaru · Feminin: Doina Țiței</td></tr>
+<tr><td>a 2-a</td><td>februarie 2015</td><td>300</td><td>General masculin: Răzvan Jugănaru · Feminin: Doina Țiței</td></tr>
 <tr><td>prima</td><td>februarie 2013</td><td>249 la start</td><td>General masculin: Kelemen Arpad · Feminin: Faoro Deborah</td></tr>
 </tbody>
 </table>
