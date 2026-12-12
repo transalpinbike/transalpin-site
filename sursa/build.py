@@ -156,9 +156,14 @@ PAGINI = []
 
 # Pozele din capul primei pagini, în ordinea în care se schimbă: (fișier, descriere, credit)
 EROU_POZE = [
-    ('tunel-trotus-2018', 'Concurent cu frontala aprinsă, pe bicicletă, în tunelul Minei Trotuș', 'Foto Daniel Colceru · Târgu Ocna 2018'),
+    ('erou-parang-releu', 'Apus peste Munții Parâng, cu releul pe culme', 'Foto Bogdan Panait · Parâng'),
+    ('erou-parang-apus', 'Cer portocaliu la apus deasupra crestelor Parângului', 'Foto Bogdan Panait · Parâng'),
+    ('erou-parang-drum', 'Drumul de creastă din Parâng, cu un vârf în fundal', 'Foto Bogdan Panait · Parâng'),
     ('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul Salinei Slănic', 'Foto Dragoș Constantin · Slănic 2015'),
-    ('r-hcampian-2011-start-ranca', 'Plutonul la start, pe pârtia din Rânca', 'Din blogul lui Horațiu Câmpian · Rânca 2011'),
+    ('erou-targu-ocna-tunel-2013', 'Cicliști cu frontale în tunelul boltit al Minei Trotuș', 'Arhiva TransAlpin Bike · Târgu Ocna 2013'),
+    ('piata-primariei-2014', 'Piața Primăriei din Târgu Ocna văzută de sus, în ziua concursului', 'Foto Cristian Vasile · zona de start, 2014'),
+    ('start-mtb-2014', 'Startul cursei MTB din Piața Primăriei', 'Foto Cristian Vasile · startul, 2014'),
+    ('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal, printre flori galbene', 'Foto Mihai Deneș · 2015'),
 ]
 
 def erou_poze():
@@ -172,7 +177,9 @@ def erou_poze():
     puncte = ''.join(f'<button type="button" class="erou-punct" aria-label="Poza {i+1} din {len(EROU_POZE)}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(EROU_POZE)))
     return ('<div class="erou-poze" data-slideshow>' + ''.join(slides) + '</div>'
             '<div class="erou-control"><button type="button" class="erou-pauza" aria-label="Oprește schimbarea pozelor">❚❚</button>'
-            + puncte + '</div>')
+            '<button type="button" class="erou-sageata" data-pas="-1" aria-label="Poza anterioară">‹</button>'
+            + puncte +
+            '<button type="button" class="erou-sageata" data-pas="1" aria-label="Poza următoare">›</button></div>')
 
 # ---------------------------------------------------------------- Acasă
 acasa = f'''

@@ -199,3 +199,7 @@ td.anulat{color:var(--rosu);font-weight:600}
 .clip-acord .buton-contur{color:var(--hartie)}.clip-acord a{color:var(--piersica)}
 .clipuri{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 20px;margin-top:24px}
 @media (max-width:720px){.erou-control~.erou-text{padding-bottom:68px}}
+.erou-control{background:rgba(18,20,23,.55);border-radius:24px;padding:0 4px}
+.erou .credit{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.erou-control .erou-sageata{display:none;font-size:28px;line-height:1}
+@media (max-width:720px){.erou-control .erou-punct{display:none}.erou-control .erou-sageata{display:flex}}

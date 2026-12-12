@@ -121,6 +121,12 @@
       puncte[k].addEventListener('click', function () { arata(k); seteazaPauza(true); });
     })(i);
   }
+  var sageti = erou.querySelectorAll('.erou-sageata');
+  for (var s = 0; s < sageti.length; s++) {
+    sageti[s].addEventListener('click', function () {
+      arata(curent + parseInt(this.getAttribute('data-pas'), 10)); seteazaPauza(true);
+    });
+  }
   erou.addEventListener('mouseenter', opreste);
   erou.addEventListener('mouseleave', porneste);
   erou.addEventListener('focusin', opreste);
