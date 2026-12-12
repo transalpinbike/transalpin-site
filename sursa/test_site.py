@@ -17,6 +17,8 @@ def cu_csp(route):
 BASE = f'http://127.0.0.1:{PORT}'
 PAGINI = ['/', '/despre/', '/maraton-ranca/', '/salina-slanic/', '/targu-ocna/', '/rezultate/',
           '/galerie/', '/parteneri/', '/contact/', '/confidentialitate/', '/404.html']
+# aceleași pagini în engleză și olandeză
+PAGINI += ['/' + l + c for l in ('en', 'nl') for c in PAGINI if c != '/404.html']
 
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT), '-d', SITE],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -55,7 +57,7 @@ try:
                 if h1 != 1: probleme.append(f'{nume} {cale}: {h1} titluri h1')
                 for h in pg.evaluate('[...document.querySelectorAll("a[href]")].map(a=>a.getAttribute("href"))'):
                     if h.startswith('/') : linkuri.add(h.split('#')[0])
-                slug = cale.strip('/').replace('.html', '') or 'acasa'
+                slug = cale.strip('/').replace('.html', '').replace('/', '-') or 'acasa'
                 pg.evaluate('''async()=>{for(let y=0;y<document.body.scrollHeight;y+=600){scrollTo(0,y);await new Promise(r=>setTimeout(r,60))} scrollTo(0,0)}''')
                 pg.wait_for_timeout(800)
                 pg.screenshot(path=f'{SHOTS}/{nume}-{slug}.png', full_page=True)
@@ -76,6 +78,28 @@ try:
             if pg.is_visible('#banner-acord'): probleme.append(f'{nume}: bannerul rămâne după acord')
             pg.reload(wait_until='networkidle')
             if pg.is_visible('#banner-acord'): probleme.append(f'{nume}: acordul nu se ține minte')
+            # versiunile în engleză și olandeză
+            for cale in PAGINI:
+                limba = cale.split('/')[1] if cale.startswith(('/en/', '/nl/')) else 'ro'
+                if limba == 'ro': continue
+                pg.goto(BASE + cale, wait_until='domcontentloaded')
+                if pg.evaluate('document.documentElement.lang') != limba: probleme.append(f'{nume} {cale}: lang greșit')
+                gresite = pg.evaluate('''l=>[...document.querySelectorAll("a[href^='/']:not(.limba-link)")].map(a=>a.getAttribute("href")).filter(h=>!h.startsWith("/"+l+"/")&&!h.startsWith("/assets/"))''', limba)
+                if gresite: probleme.append(f'{nume} {cale}: linkuri care duc în română {gresite[:3]}')
+                ramase = pg.evaluate('''()=>{const c=document.body.cloneNode(true); c.querySelectorAll(".clip-eticheta").forEach(e=>e.remove()); const t=c.textContent.replace(/Cer și Pământ/g,""); return (t.match(/\\b(pentru|sunt|care|concursul|traseul|ediția|participanți|Rezultate|Despre noi)\\b/g)||[]).slice(0,5)}''')
+                if ramase: probleme.append(f'{nume} {cale}: cuvinte rămase în română {ramase}')
+            # butonul de limbă: din română în engleză și din engleză în olandeză
+            pg.goto(BASE + '/despre/', wait_until='domcontentloaded')
+            pg.click('details.limbi summary')
+            pg.click('details.limbi a[hreflang=en]')
+            pg.wait_for_load_state('domcontentloaded')
+            if not pg.url.endswith('/en/despre/'): probleme.append(f'{nume}: butonul de limbă nu duce la engleză ({pg.url})')
+            pg.click('details.limbi summary')
+            if nume == 'telefon': pg.screenshot(path=f'{SHOTS}/telefon-buton-limba.png')
+            else: pg.screenshot(path=f'{SHOTS}/desktop-buton-limba.png')
+            pg.click('details.limbi a[hreflang=nl]')
+            pg.wait_for_load_state('domcontentloaded')
+            if not pg.url.endswith('/nl/despre/'): probleme.append(f'{nume}: butonul de limbă nu duce la olandeză ({pg.url})')
             # linkuri interne
             for h in sorted(linkuri):
                 r = pg.request.get(BASE + h)

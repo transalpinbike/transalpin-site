@@ -1,3 +1,25 @@
+/* Textele scriptului, în limba paginii */
+var TEXTE = {
+  ro: {porneste: 'Pornește schimbarea pozelor', opreste: 'Oprește schimbarea pozelor',
+       sters: 'Am șters alegerea ta. Data viitoare când pornești un clip te întrebăm din nou.'},
+  en: {porneste: 'Start the slideshow', opreste: 'Stop the slideshow',
+       sters: 'Your choice has been cleared. Next time you play a video, we will ask you again.'},
+  nl: {porneste: 'Diavoorstelling starten', opreste: 'Diavoorstelling stoppen',
+       sters: 'Je keuze is gewist. De volgende keer dat je een video start, vragen we het je opnieuw.'}
+};
+var T = TEXTE[(document.documentElement.lang || 'ro').slice(0, 2)] || TEXTE.ro;
+
+/* Meniul de pe telefon și butonul de limbă se închid la un clic în afara lor sau cu Esc. */
+document.addEventListener('click', function (ev) {
+  var deschise = document.querySelectorAll('details.limbi[open], details.meniu-mobil[open]');
+  for (var i = 0; i < deschise.length; i++) if (!deschise[i].contains(ev.target)) deschise[i].removeAttribute('open');
+});
+document.addEventListener('keydown', function (ev) {
+  if (ev.key !== 'Escape') return;
+  var deschise = document.querySelectorAll('details.limbi[open], details.meniu-mobil[open]');
+  for (var i = 0; i < deschise.length; i++) { deschise[i].removeAttribute('open'); deschise[i].querySelector('summary').focus(); }
+});
+
 /* TransAlpin Bike — clipurile YouTube se încarcă doar după acordul vizitatorului. */
 (function () {
   var CHEIE = 'transalpin-acord-youtube';
@@ -73,7 +95,7 @@
       acordSesiune = null;
       var banner = document.getElementById('banner-acord');
       if (banner) { banner.hidden = false; var x = banner.querySelector('button'); if (x) x.focus(); }
-      else alert('Am șters alegerea ta. Data viitoare când pornești un clip te întrebăm din nou.');
+      else alert(T.sters);
     }
   });
 
@@ -112,7 +134,7 @@
   function seteazaPauza(oprit) {
     opritDeVizitator = oprit;
     pauza.textContent = oprit ? '▶' : '❚❚';
-    pauza.setAttribute('aria-label', oprit ? 'Pornește schimbarea pozelor' : 'Oprește schimbarea pozelor');
+    pauza.setAttribute('aria-label', oprit ? T.porneste : T.opreste);
     if (oprit) opreste(); else porneste();
   }
   pauza.addEventListener('click', function () { seteazaPauza(!opritDeVizitator); });

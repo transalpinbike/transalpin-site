@@ -1,13 +1,153 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://transalpin.ro/</loc></url>
-  <url><loc>https://transalpin.ro/despre/</loc></url>
-  <url><loc>https://transalpin.ro/maraton-ranca/</loc></url>
-  <url><loc>https://transalpin.ro/salina-slanic/</loc></url>
-  <url><loc>https://transalpin.ro/targu-ocna/</loc></url>
-  <url><loc>https://transalpin.ro/rezultate/</loc></url>
-  <url><loc>https://transalpin.ro/galerie/</loc></url>
-  <url><loc>https://transalpin.ro/parteneri/</loc></url>
-  <url><loc>https://transalpin.ro/contact/</loc></url>
-  <url><loc>https://transalpin.ro/confidentialitate/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://transalpin.ro/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/"/>
+  </url>
+  <url><loc>https://transalpin.ro/despre/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/despre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/despre/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/despre/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/despre/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/despre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/despre/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/despre/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/despre/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/despre/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/despre/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/despre/"/>
+  </url>
+  <url><loc>https://transalpin.ro/maraton-ranca/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/maraton-ranca/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/maraton-ranca/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/maraton-ranca/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/maraton-ranca/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/maraton-ranca/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/maraton-ranca/"/>
+  </url>
+  <url><loc>https://transalpin.ro/salina-slanic/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/salina-slanic/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/salina-slanic/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/salina-slanic/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/salina-slanic/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/salina-slanic/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/salina-slanic/"/>
+  </url>
+  <url><loc>https://transalpin.ro/targu-ocna/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/targu-ocna/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/targu-ocna/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/targu-ocna/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/targu-ocna/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/targu-ocna/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/targu-ocna/"/>
+  </url>
+  <url><loc>https://transalpin.ro/rezultate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/rezultate/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/rezultate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/rezultate/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/rezultate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/rezultate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/rezultate/"/>
+  </url>
+  <url><loc>https://transalpin.ro/galerie/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/galerie/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/galerie/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/galerie/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/galerie/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/galerie/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/galerie/"/>
+  </url>
+  <url><loc>https://transalpin.ro/parteneri/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/parteneri/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/parteneri/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/parteneri/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/parteneri/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/parteneri/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/parteneri/"/>
+  </url>
+  <url><loc>https://transalpin.ro/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/contact/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/contact/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/contact/"/>
+  </url>
+  <url><loc>https://transalpin.ro/confidentialitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/confidentialitate/"/>
+  </url>
+  <url><loc>https://transalpin.ro/en/confidentialitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/confidentialitate/"/>
+  </url>
+  <url><loc>https://transalpin.ro/nl/confidentialitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://transalpin.ro/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://transalpin.ro/en/confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://transalpin.ro/nl/confidentialitate/"/>
+  </url>
 </urlset>

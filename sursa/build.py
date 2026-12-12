@@ -1,6 +1,9 @@
 """Generează paginile site-ului transalpin.ro în folderul ../site.
 Paginile au antet, subsol și banner comune; conținutul fiecărei pagini e mai jos."""
 import os, html, hashlib
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from limbi import buton as buton_limba, alternative
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
 DOMENIU = 'https://transalpin.ro'
@@ -82,7 +85,7 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 <title>{e(titlu_complet)}</title>
 <meta name="description" content="{e(descriere)}">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
+{alternative(cale, DOMENIU)}<meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
 <meta property="og:site_name" content="TransAlpin Bike">
 <meta property="og:title" content="{e(titlu_complet)}">
@@ -101,6 +104,7 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 <header class="cutie antet">
 <a class="sigla" href="/"><img src="/assets/img/transalpin-logo.png" alt="TransAlpin" width="142" height="64"></a>
 <nav class="meniu meniu-desktop" aria-label="Meniu principal"><ul>{meniu}</ul></nav>
+{buton_limba(cale)}
 <details class="meniu meniu-mobil"><summary>Meniu</summary><nav aria-label="Meniu principal"><ul>{meniu}</ul></nav></details>
 </header>
 <main id="continut">
@@ -915,3 +919,6 @@ open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     ''.join(f'  <url><loc>{DOMENIU}{p}</loc></url>\n' for p in PAGINI) + '</urlset>\n')
 print('pagini:', len(PAGINI) + 1)
+
+import traduce
+traduce.main(OUT, DOMENIU, PAGINI)

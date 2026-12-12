@@ -54,9 +54,21 @@ a:hover{color:var(--rosu-inchis)}
 .meniu a:hover{color:var(--rosu)}
 .meniu a[aria-current=page]{color:var(--rosu);box-shadow:inset 0 -2px 0 var(--rosu)}
 .meniu-mobil{display:none}
+.meniu-desktop{margin-left:auto}
+.limbi{position:relative;flex:none}
+.limbi summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 12px;border:1.5px solid var(--linie);border-radius:4px;font-weight:600;font-size:15px}
+.limbi summary:hover,.limbi[open] summary{border-color:var(--cerneala)}
+.limbi summary::-webkit-details-marker{display:none}
+.limbi summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.steag{width:24px;height:16px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.limbi ul{list-style:none;margin:0;position:absolute;right:0;top:52px;z-index:60;background:var(--alb);border:1px solid var(--linie);border-radius:6px;padding:8px 0;min-width:200px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
+.limbi a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 18px;color:var(--cerneala);text-decoration:none;font-weight:600;font-size:15px}
+.limbi a:hover{color:var(--rosu)}
+.limbi a[aria-current]{color:var(--rosu)}
 @media (max-width:960px){
   .meniu-desktop{display:none}
   .meniu-mobil{display:block;position:relative}
+  .limbi{margin-left:auto}
   .meniu-mobil summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1.5px solid var(--cerneala);border-radius:4px;font-weight:600}
   .meniu-mobil summary::-webkit-details-marker{display:none}
   .meniu-mobil ul{position:absolute;right:0;top:52px;z-index:50;flex-direction:column;gap:0;background:var(--alb);border:1px solid var(--linie);border-radius:6px;padding:8px 0;min-width:240px;box-shadow:0 12px 32px rgba(0,0,0,.12)}
