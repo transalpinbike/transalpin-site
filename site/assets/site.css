@@ -73,8 +73,17 @@ a:hover{color:var(--rosu-inchis)}
 
 /* Erou */
 .erou{position:relative;border-radius:6px;overflow:hidden;min-height:clamp(460px,70vh,620px);display:flex;align-items:flex-end;background:var(--cerneala);color:var(--hartie)}
-.erou>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.erou::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,20,23,.9) 0%,rgba(18,20,23,.6) 55%,rgba(18,20,23,.15) 100%)}
+.erou-poze,.erou-slide{position:absolute;inset:0;margin:0}
+.erou-slide{opacity:0;transition:opacity 1.2s ease}
+.erou-slide.activ{opacity:1}
+.erou-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.erou-control{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;align-items:center;gap:2px}
+.erou-control button{width:44px;height:44px;border:0;background:none;color:var(--hartie);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;padding:0}
+.erou-punct::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--hartie);box-sizing:border-box}
+.erou-punct[aria-current="true"]::before{background:var(--hartie)}
+.erou-control button:focus-visible{outline:3px solid var(--piersica);outline-offset:-6px;border-radius:50%}
+@media (prefers-reduced-motion:reduce){.erou-slide{transition:none}}
+.erou::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(18,20,23,.9) 0%,rgba(18,20,23,.6) 55%,rgba(18,20,23,.15) 100%)}
 @media (max-width:720px){.erou::after{background:linear-gradient(0deg,rgba(18,20,23,.92) 0%,rgba(18,20,23,.7) 55%,rgba(18,20,23,.25) 100%)}}
 .erou-text{position:relative;z-index:1;padding:clamp(24px,5vw,56px);max-width:760px}
 .erou-text .supratitlu{color:var(--piersica)}
@@ -189,3 +198,4 @@ td.anulat{color:var(--rosu);font-weight:600}
 }
 .clip-acord .buton-contur{color:var(--hartie)}.clip-acord a{color:var(--piersica)}
 .clipuri{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 20px;margin-top:24px}
+@media (max-width:720px){.erou-control~.erou-text{padding-bottom:68px}}

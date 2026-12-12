@@ -153,12 +153,32 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 
 PAGINI = []
 
+
+# Pozele din capul primei pagini, în ordinea în care se schimbă: (fișier, descriere, credit)
+EROU_POZE = [
+    ('tunel-trotus-2018', 'Concurent cu frontala aprinsă, pe bicicletă, în tunelul Minei Trotuș', 'Foto Daniel Colceru · Târgu Ocna 2018'),
+    ('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul Salinei Slănic', 'Foto Dragoș Constantin · Slănic 2015'),
+    ('r-hcampian-2011-start-ranca', 'Plutonul la start, pe pârtia din Rânca', 'Din blogul lui Horațiu Câmpian · Rânca 2011'),
+]
+
+def erou_poze():
+    slides = []
+    for i, (nume, alt, credit) in enumerate(EROU_POZE):
+        extra = ' fetchpriority="high"' if i == 0 else ''
+        slides.append(f'<figure class="erou-slide{" activ" if i == 0 else ""}"{"" if i == 0 else " aria-hidden=\"true\""}>'
+                      f'{img(nume, alt, lazy=(i != 0), extra=extra)}<figcaption class="credit">{credit}</figcaption></figure>')
+    if len(EROU_POZE) < 2:
+        return '<div class="erou-poze">' + ''.join(slides) + '</div>'
+    puncte = ''.join(f'<button type="button" class="erou-punct" aria-label="Poza {i+1} din {len(EROU_POZE)}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(EROU_POZE)))
+    return ('<div class="erou-poze" data-slideshow>' + ''.join(slides) + '</div>'
+            '<div class="erou-control"><button type="button" class="erou-pauza" aria-label="Oprește schimbarea pozelor">❚❚</button>'
+            + puncte + '</div>')
+
 # ---------------------------------------------------------------- Acasă
 acasa = f'''
 <section class="cutie" aria-label="Prezentare">
 <div class="erou">
-{img('tunel-trotus-2018', 'Concurent cu frontala aprinsă, pe bicicletă, în tunelul Minei Trotuș', lazy=False, extra=' fetchpriority="high"')}
-<p class="credit">Foto Daniel Colceru · Târgu Ocna 2018</p>
+{erou_poze()}
 <div class="erou-text">
 <p class="supratitlu">Asociația Sportivă TransAlpin Bike · din 2011</p>
 <h1>De la 2.171 m altitudine la 240 m sub pământ</h1>

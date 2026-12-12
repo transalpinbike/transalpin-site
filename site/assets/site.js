@@ -83,3 +83,47 @@
     if (banner) banner.hidden = false;
   }
 })();
+
+/* Pozele din capul primei pagini se schimbă singure; se pot opri cu butonul de pauză. */
+(function () {
+  var cutie = document.querySelector('[data-slideshow]');
+  if (!cutie) return;
+  var slides = cutie.querySelectorAll('.erou-slide');
+  var erou = cutie.parentNode;
+  var puncte = erou.querySelectorAll('.erou-punct');
+  var pauza = erou.querySelector('.erou-pauza');
+  var curent = 0, timer = null, opritDeVizitator = false;
+  var faraMiscare = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function arata(i) {
+    slides[curent].classList.remove('activ');
+    slides[curent].setAttribute('aria-hidden', 'true');
+    puncte[curent].removeAttribute('aria-current');
+    curent = (i + slides.length) % slides.length;
+    slides[curent].classList.add('activ');
+    slides[curent].removeAttribute('aria-hidden');
+    puncte[curent].setAttribute('aria-current', 'true');
+  }
+  function porneste() {
+    if (timer || opritDeVizitator) return;
+    timer = setInterval(function () { arata(curent + 1); }, 6000);
+  }
+  function opreste() { clearInterval(timer); timer = null; }
+  function seteazaPauza(oprit) {
+    opritDeVizitator = oprit;
+    pauza.textContent = oprit ? '▶' : '❚❚';
+    pauza.setAttribute('aria-label', oprit ? 'Pornește schimbarea pozelor' : 'Oprește schimbarea pozelor');
+    if (oprit) opreste(); else porneste();
+  }
+  pauza.addEventListener('click', function () { seteazaPauza(!opritDeVizitator); });
+  for (var i = 0; i < puncte.length; i++) {
+    (function (k) {
+      puncte[k].addEventListener('click', function () { arata(k); seteazaPauza(true); });
+    })(i);
+  }
+  erou.addEventListener('mouseenter', opreste);
+  erou.addEventListener('mouseleave', porneste);
+  erou.addEventListener('focusin', opreste);
+  erou.addEventListener('focusout', porneste);
+  if (faraMiscare) seteazaPauza(true); else porneste();
+})();
