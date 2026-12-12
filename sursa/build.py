@@ -191,7 +191,7 @@ acasa = f'''
 </div>
 </article>
 <article class="card">
-{img('slanic-start-2015', 'Startul concursului în Salina Slănic, cu frontalele aprinse', mic=True)}
+{img('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul Salinei Slănic', mic=True)}
 <div class="card-text">
 <p class="supratitlu">Salina Slănic Prahova · 2013, 2015</p>
 <h3>Călătorie spre Centrul Pământului</h3>
@@ -438,7 +438,7 @@ slanic = f'''
 <h1>Călătorie spre Centrul Pământului</h1>
 <p class="introducere text-gri">Cross-country în sala Unirea a Salinei Slănic, la 208 m adâncime. Pe 24 februarie 2013, aici s-a ținut primul concurs de mountain bike dintr-o salină din România.</p>
 </div>
-{figura('slanic-start-2015', 'Startul concursului în salină, cu frontalele aprinse, sub lumină mov', 'Foto Cristian Vasile · 2015', mic=False)}
+{figura('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul de sare al salinei', 'Foto Dragoș Constantin · 2015', mic=False)}
 </div>
 </section>
 
@@ -482,8 +482,23 @@ slanic = f'''
 <p>Au fost 300 de concurenți, împărțiți în două manșe de câte 150. Cei mai buni 75 de băieți și 5 fete au mers în finală. Au câștigat Răzvan Jugănaru și Doina Țiței.</p>
 <p class="mic text-gri">Raportul complet, scris de Dan Mazilu: <a href="https://freerider.ro/noutati/stiri-evenimente/raport-de-cursa-calatorie-spre-centrul-pamantului-84014" rel="noopener">„Raport de cursă – Călătorie spre Centrul Pământului”, pe FreeRider.ro →</a></p>
 </div>
-{figura('slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Foto Cristian Vasile · 2015', mic=False)}
+{figura('slanic-2015-start-mov', 'Startul manșei, cu frontalele aprinse, în lumină mov', 'Foto Cristian Vasile · 2015', mic=False)}
 </div>
+<div class="galerie" style="margin-top:32px">
+{figura('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul de sare', 'Foto Dragoș Constantin')}
+{figura('slanic-2015-tunel-conuri', 'Concurenți pe tunel, printre conuri', 'Foto Dragoș Constantin')}
+{figura('slanic-2015-doi-ciclisti', 'Doi concurenți pe traseul din salină', 'Foto Dragoș Constantin')}
+{figura('slanic-2015-sala-unirea', 'Concurenți în sala Unirea, luminată în albastru și verde', 'Foto Cristian Vasile')}
+{figura('slanic-2015-tunel-intuneric', 'Șir de cicliști cu lumini roșii, în tunelul întunecat', 'Foto Dragoș Constantin')}
+{figura('slanic-2015-galerii', 'Cicliști care ies dintr-un șir de galerii de sare', 'Foto Cristian Vasile')}
+{figura('slanic-2015-dare-lumina', 'Concurent în viraj, cu dâre de lumină în urmă', 'Foto Cristian Vasile')}
+{figura('slanic-2015-pluton-sus', 'Plutonul cu frontale, văzut de sus', 'Foto Cristian Vasile')}
+{figura('slanic-2015-viraj-galerie', 'Concurenți în virajul dintr-o galerie largă', 'Foto Cristian Vasile')}
+{figura('slanic-2015-start-public', 'Startul finalei, cu publicul pe margine', 'Foto Dragoș Constantin')}
+{figura('slanic-2015-podium', 'Podiumul masculin al ediției 2015', 'Foto Dragoș Constantin')}
+{figura('targu-ocna-2014-primarie', 'Concurentă pe bicicletă prin holul Primăriei din Târgu Ocna', 'Târgu Ocna 2014 · Foto George David')}
+</div>
+<p class="mic text-gri" style="margin-top:12px">Fotografiile din raportul FreeRider, ediția 2015. Ultima e de la concursul din Târgu Ocna, unde traseul trece chiar prin Primărie.</p>
 </section>
 
 {clipuri([('AXQsWFnJjQE', 'Călătorie spre Centrul Pământului, februarie 2013 — FreeRider', 'slanic-start-2013', 'Startul primei ediții', '2013 · FreeRider'), ('PJjWnYQKsV8', 'Călătorie spre Centrul Pământului, Slănic, 2013', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', '2013 · Bike Reaction'), ('p9SrQj38tQs', 'Călătorie spre Centrul Pământului 2013', 'slanic-start-2015', 'Plutonul la start', '2013 · Xbikers')], 'Prima ediție, filmată de concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
@@ -515,7 +530,7 @@ slanic = f'''
 '''
 PAGINI.append(pagina('/salina-slanic/', 'Călătorie spre Centrul Pământului — Salina Slănic',
     'Călătorie spre Centrul Pământului: primul concurs de mountain bike ținut într-o salină din România, la 208 m adâncime, în Salina Slănic Prahova. Edițiile 2013 și 2015.',
-    slanic, '/salina-slanic/', og='slanic-start-2015'))
+    slanic, '/salina-slanic/', og='slanic-2015-tunel-frontale'))
 
 # ---------------------------------------------------------------- Târgu Ocna
 ocna = f'''
@@ -600,6 +615,7 @@ ocna = f'''
 {figura('iesire-tunel-2014', 'Ciclist care iese din tunelul Minei Trotuș', 'Foto George David · 2014')}
 {figura('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', 'Foto Dan Mazilu · 2018')}
 {figura('start-primarie-2014', 'Startul din Piața Primăriei, cu turnul cu ceas', 'Foto George David · 2014')}
+{figura('targu-ocna-2014-primarie', 'Concurentă pe bicicletă prin holul Primăriei', 'Foto George David · prin Primărie, 2014')}
 </div>
 </section>
 
@@ -693,6 +709,7 @@ galerie = f'''
 {figura('start-mtb-2014', 'Startul cursei MTB', 'Foto Cristian Vasile · 2014')}
 {figura('iesire-tunel-2014', 'Ieșirea din tunelul Minei Trotuș', 'Foto George David · 2014')}
 {figura('start-primarie-2014', 'Startul din Piața Primăriei, cu turnul cu ceas', 'Foto George David · 2014')}
+{figura('targu-ocna-2014-primarie', 'Concurentă pe bicicletă prin holul Primăriei', 'Foto George David · prin Primărie, 2014')}
 </div>
 </section>
 
