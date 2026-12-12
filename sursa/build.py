@@ -422,6 +422,14 @@ slanic = f'''
 {clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Clipul concursului din Salina Slănic Prahova')}
 </section>
 
+<section class="cutie sectiune doua" style="padding-top:0">
+<div>
+<h2>Ediția 2015, filmată</h2>
+<p class="text-gri">Echipa RECcreativ a filmat a doua ediție: coborârea pe tunel, startul cu frontalele aprinse și turele prin sala Unirea.</p>
+</div>
+{clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Ediția 2015 · film RECcreativ')}
+</section>
+
 <section class="alb">
 <div class="cutie sectiune">
 <h2>Edițiile</h2>
@@ -656,6 +664,8 @@ galerie = f'''
 {clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Salina Slănic Prahova')}
 {clip('RaiQMmwF7DA', 'Recunoaștere traseu TransAlpin Bike Marathon 2013', 'ranca-pluton-2013', 'Pluton la urcare', 'Rânca 2013 · recunoașterea traseului')}
 {clip('a33J-0-nEX4', 'Călătorie între Cer și Pământ 2017 — prezentare RECcreativ', 'tunel-trotus-2018', 'Concurent în tunel', 'Târgu Ocna 2017 · RECcreativ')}
+{clip('qz2qcEdkzvE', 'Călătorie între Cer și Pământ 2015 — prezentare RECcreativ', 'start-primarie-2014', 'Startul din Piața Primăriei', 'Târgu Ocna 2015 · RECcreativ')}
+{clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Slănic 2015 · RECcreativ')}
 </div>
 <p style="margin-top:24px"><a href="{YOUTUBE}" rel="noopener">Toate clipurile, pe canalul nostru de YouTube →</a></p>
 </div>
