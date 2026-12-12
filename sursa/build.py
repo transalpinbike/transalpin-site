@@ -417,9 +417,31 @@ ranca = f'''
 {clipuri([('s61-0QIQ6a4', 'TransAlpin Bike Marathon 2012, Rânca', 'ranca-2011', 'Pluton pe platoul de sub creastă', '2012 · Bike Reaction'), ('IzScjjUU-64', 'TransAlpin Bike Marathon Rânca 2013', 'ranca-pluton-2013', 'Pluton la urcare', '2013 · TriXBike Team'), ('SIpgeonGV9o', 'TransAlpin Bike Marathon 2013, Rânca', 'ranca-marcaj-2013', 'Marcaj pe creasta Parângului', '2013 · Ionuț Bornoiu')], 'Clipuri de la concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="cutie sectiune" style="padding-top:0">
 <h2>Fotografii</h2>
+<h3 style="margin-top:24px">2011 · prima ediție</h3>
 <div class="galerie">
+{figura('r-hcampian-2011-start-ranca', 'Plutonul la start, pe pârtia din Rânca', 'Din blogul lui Horațiu Câmpian')}
+{figura('r-blog-ranca-2011-pluton-platou', 'Pluton de cicliști pe platoul de sub creastă', 'Arhiva TransAlpin Bike')}
+{figura('r-hcampian-2011-grup-spre-creasta', 'Grup de concurenți care pornesc spre creastă după ploaie', 'Din blogul lui Horațiu Câmpian')}
+{figura('r-hcampian-2011-coborare-stanca', 'Ciclist care coboară peste o lespede de piatră în pădure', 'Din blogul lui Horațiu Câmpian')}
+{figura('r-freerider-2011-aproape-de-releu', 'Șir de cicliști pe drumul de lângă releu', 'Foto FreeRider.ro')}
+</div>
+<h3 style="margin-top:32px">2012</h3>
+<div class="galerie">
+{figura('r-freerider-2012-start-ranca', 'Startul plutonului din Rânca', 'Foto FreeRider.ro')}
+{figura('r-sorinsimu-2012-pluton-creasta', 'Concurenți pe drumul de creastă, cu Transalpina în spate', 'Din blogul lui Sorin Simu')}
+{figura('r-florinsimion-2012-ciclist-sub-creasta', 'Ciclist pe pajiștea de sub creastă', 'Foto Florin Simion')}
+{figura('r-florinsimion-2012-ciclist-alb-negru', 'Concurent zâmbind la coborâre, fotografie alb-negru', 'Foto Florin Simion')}
+{figura('r-florinsimion-2012-urcare-giant', 'Ciclist la urcare pe drumul pietros, sub nori albi', 'Foto Florin Simion')}
+{figura('r-florinsimion-2012-coborare-drum-pietros', 'Ciclist la coborâre pe drumul de pietriș', 'Foto Florin Simion')}
+{figura('r-florinsimion-2012-impins-pe-pietre', 'Concurent care împinge bicicleta peste pietre', 'Foto Florin Simion')}
+{figura('r-florinsimion-2012-urcare-creasta', 'Concurentă la urcare spre creastă', 'Foto Florin Simion')}
+{figura('r-anyana212-2012-transalpina-ceata', 'Cicliști pe Transalpina, deasupra norilor', 'Din blogul anyana212')}
+{figura('r-anyana212-2012-podiumuri-ranca', 'Podiumurile ediției 2012', 'Din blogul anyana212')}
+</div>
+<h3 style="margin-top:32px">2013</h3>
+<div class="galerie">
+{figura('r-freerider-2013-doi-ciclisti-parang', 'Doi concurenți pe drumul de creastă, sub cer înnorat', 'Foto FreeRider.ro')}
 {figura('ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Foto Petruț Floroiu · 2013')}
-{figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011')}
 {figura('ranca-marcaj-2013', 'Marcaj de traseu pe stâncă', 'Foto Dragoș Constantin · 2013')}
 </div>
 <p style="margin-top:16px"><a href="{FB_ASOC}" rel="noopener">Albumele complete, pe pagina noastră de Facebook →</a></p>
