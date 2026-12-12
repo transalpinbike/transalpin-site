@@ -188,3 +188,4 @@ td.anulat{color:var(--rosu);font-weight:600}
   .banner-acord .buton{flex:1 1 140px;padding:0 12px;font-size:15px;min-height:44px}
 }
 .clip-acord .buton-contur{color:var(--hartie)}.clip-acord a{color:var(--piersica)}
+.clipuri{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px 20px;margin-top:24px}

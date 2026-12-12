@@ -52,6 +52,18 @@ def clip(yt, titlu, poster, poster_alt, legenda):
 <p class="clip-legenda">{legenda}</p>
 </div>'''
 
+
+def clipuri(lista, titlu, intro):
+    inner = '\n'.join(clip(*c) for c in lista)
+    return f'''<section class="cutie sectiune" style="padding-top:0">
+<h2>{titlu}</h2>
+<p class="text-gri">{intro}</p>
+<div class="clipuri">
+{inner}
+</div>
+</section>
+'''
+
 def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
     url = DOMENIU + cale
     meniu = ''.join(
@@ -374,6 +386,7 @@ ranca = f'''
 {clip('vS0vwGPm-rY', 'Spot Kiss FM — TransAlpin Bike Marathon 2012', 'ranca-marcaj-2013', 'Marcaj de traseu pe creasta Parângului', 'Spotul radio pentru ediția 2012')}
 </section>
 
+{clipuri([('s61-0QIQ6a4', 'TransAlpin Bike Marathon 2012, Rânca', 'ranca-2011', 'Pluton pe platoul de sub creastă', '2012 · Bike Reaction'), ('IzScjjUU-64', 'TransAlpin Bike Marathon Rânca 2013', 'ranca-pluton-2013', 'Pluton la urcare', '2013 · TriXBike Team'), ('SIpgeonGV9o', 'TransAlpin Bike Marathon 2013, Rânca', 'ranca-marcaj-2013', 'Marcaj pe creasta Parângului', '2013 · Ionuț Bornoiu')], 'Clipuri de la concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="cutie sectiune" style="padding-top:0">
 <h2>Fotografii</h2>
 <div class="galerie">
@@ -430,6 +443,7 @@ slanic = f'''
 {clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Ediția 2015 · film RECcreativ')}
 </section>
 
+{clipuri([('AXQsWFnJjQE', 'Călătorie spre Centrul Pământului, februarie 2013 — FreeRider', 'slanic-start-2013', 'Startul primei ediții', '2013 · FreeRider'), ('PJjWnYQKsV8', 'Călătorie spre Centrul Pământului, Slănic, 2013', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', '2013 · Bike Reaction'), ('p9SrQj38tQs', 'Călătorie spre Centrul Pământului 2013', 'slanic-start-2015', 'Plutonul la start', '2013 · Xbikers')], 'Prima ediție, filmată de concurenți', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="alb">
 <div class="cutie sectiune">
 <h2>Edițiile</h2>
@@ -546,6 +560,7 @@ ocna = f'''
 </div>
 </section>
 
+{clipuri([('QN4N40nD_jc', 'Călătorie între Cer și Pământ 2013 — Stațiunea turistică Târgu Ocna', 'piata-primariei-2014', 'Piața Primăriei din Târgu Ocna', '2013 · Stațiunea turistică Târgu Ocna'), ('McHnEhs5miE', 'Călătorie între Cer și Pământ, Târgu Ocna, 26 mai 2013', 'tunel-trotus-2014', 'Ciclist în tunelul minei', '2013 · filmare Nemesies'), ('ihZHHKIjMDA', 'MTB cross country — Între Cer și Pământ, Târgu Ocna, 16 mai 2015', 'start-mtb-2014', 'Startul cursei MTB', '2015 · reportaj Ziarul de Bacău'), ('H4XdS9riYnI', 'Călătorie între Cer și Pământ 2015 — Stațiunea turistică Târgu Ocna', 'targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal', '2015 · Stațiunea turistică Târgu Ocna'), ('E0SJMSoaOXg', 'MTB Călătorie între Cer și Pământ, Târgu Ocna 2016', 'iesire-tunel-2014', 'Ieșirea din tunelul minei', '2016 · Run, Ride &amp; Listen'), ('l4TQP7UrEtE', 'Călătorie între Cer și Pământ 2016 — traseul în concurs', 'targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', '2016 · tura filmată de pe bicicletă, Alex P.'), ('lj5W2il25tA', 'MTB Călătorie între Cer și Pământ 2017, Târgu Ocna', 'tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunel', '2017 · Run, Ride &amp; Listen'), ('Y4BuxT-Ckas', 'Călătorie între Cer și Pământ, Târgu Ocna 2017', 'start-primarie-2014', 'Startul din Piața Primăriei', '2017 · filmare Cătălin Maxim')], 'Clipuri de la concurenți și presă', 'Clipuri filmate de concurenți și de presă, publicate pe canalele lor de YouTube.')}
 <section class="cutie sectiune doua" style="padding-top:0">
 {clip('qz2qcEdkzvE', 'Călătorie între Cer și Pământ 2015 — prezentare RECcreativ', 'start-primarie-2014', 'Startul din Piața Primăriei', 'Prezentarea concursului, 2015 · RECcreativ')}
 {clip('a33J-0-nEX4', 'Călătorie între Cer și Pământ 2017 — prezentare RECcreativ', 'tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunel', 'Prezentarea concursului, 2017 · RECcreativ')}
@@ -667,7 +682,7 @@ galerie = f'''
 {clip('qz2qcEdkzvE', 'Călătorie între Cer și Pământ 2015 — prezentare RECcreativ', 'start-primarie-2014', 'Startul din Piața Primăriei', 'Târgu Ocna 2015 · RECcreativ')}
 {clip('pZN0HcV1xXY', 'Călătorie spre Centrul Pământului 2015 — Slănic Prahova, film RECcreativ', 'slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Slănic 2015 · RECcreativ')}
 </div>
-<p style="margin-top:24px"><a href="{YOUTUBE}" rel="noopener">Toate clipurile, pe canalul nostru de YouTube →</a></p>
+<p style="margin-top:24px">Mai multe clipuri, filmate de concurenți și de presă, sunt pe paginile fiecărui concurs: <a href="/targu-ocna/">Târgu Ocna</a>, <a href="/salina-slanic/">Slănic</a>, <a href="/maraton-ranca/">Rânca</a>. <a href="{YOUTUBE}" rel="noopener">Canalul nostru de YouTube →</a></p>
 </div>
 </section>
 '''
