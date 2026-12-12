@@ -119,6 +119,12 @@ a:hover{color:var(--rosu-inchis)}
 
 /* Carduri concursuri */
 .carduri{display:flex;flex-wrap:wrap;gap:24px}
+.trasee-harta{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-top:24px}
+.traseu{background:var(--alb);border:1px solid var(--linie);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.traseu h3{margin:0}
+.traseu p{margin:0}
+.traseu-cifre{font-family:"Space Grotesk",sans-serif;font-size:22px;font-weight:700}
+.traseu-link{margin-top:auto!important;padding-top:6px}
 .card{flex:1 1 320px;background:var(--alb);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .card-text{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}

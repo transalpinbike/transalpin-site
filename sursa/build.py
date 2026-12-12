@@ -72,6 +72,25 @@ def clipuri(lista, titlu, intro):
 </section>
 '''
 
+
+def trasee_harta(titlu, intro, lista):
+    """Carduri cu traseele de pe Bikemap. Harta se deschide doar la clic, pe site-ul lor."""
+    carduri = ''.join(f'''<article class="traseu">
+<h3>{nume}</h3>
+<p class="traseu-cifre">{cifre}</p>
+<p class="text-gri">{text}</p>
+<p class="traseu-link"><a class="buton buton-contur" href="https://www.bikemap.net/en/r/{rid}/" rel="noopener" aria-label="{e(eticheta)}">Vezi traseul pe Bikemap ↗</a></p>
+</article>
+''' for nume, cifre, text, rid, eticheta in lista)
+    return f'''<section class="cutie sectiune" style="padding-top:16px">
+<h2>{titlu}</h2>
+<p class="text-gri">{intro}</p>
+<div class="trasee-harta">
+{carduri}</div>
+<p class="text-gri mic" style="margin-top:16px">Hărțile se deschid pe Bikemap.net, un site separat, cu regulile lui de confidențialitate.</p>
+</section>
+'''
+
 def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
     url = DOMENIU + cale
     meniu = ''.join(
@@ -391,6 +410,12 @@ ranca = f'''
 {clip('RaiQMmwF7DA', 'Recunoaștere traseu TransAlpin Bike Marathon 2013', 'ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Recunoașterea traseului, 2013')}
 </section>
 
+{trasee_harta('Traseele pe hartă', 'Traseele desenate de noi pe Bikemap pentru prima ediție, din 2011. Distanțele s-au schimbat puțin de la an la an, pe măsură ce am refăcut traseul.', [
+    ('Marathon', '49,8 km · 1.797 m urcare', 'Coborârea spre Valea Galbenului, apoi urcarea lungă pe creasta Parângului.', '1184433', 'Traseul Marathon pe Bikemap, site extern'),
+    ('Classic', '31,3 km · 1.202 m urcare', 'Coborârea prin pădure, apoi urcarea înapoi spre Rânca.', '1184431', 'Traseul Classic pe Bikemap, site extern'),
+    ('Family', '11,1 km · 244 m urcare', 'Tura scurtă din jurul Rânca, pentru un părinte și un copil.', '1181687', 'Traseul Family pe Bikemap, site extern'),
+])}
+
 <section class="alb">
 <div class="cutie sectiune">
 <h2>Edițiile</h2>
@@ -627,6 +652,10 @@ ocna = f'''
 </figure>
 </div>
 </section>
+
+{trasee_harta('Traseul pe hartă', 'Tura MTB din 2013, desenată de noi pe Bikemap înainte de prima ediție.', [
+    ('Tura de la suprafață, 2013', '7,3 km · 206 m urcare', 'Harta arată doar partea de la suprafață. Porțiunea din salină, de 7 km, nu apare: 3 km de coborâre în spirală, 1 km prin zona turistică și 3 km de urcare înapoi, cu 240 m diferență de nivel.', '2071197', 'Traseul de la Târgu Ocna pe Bikemap, site extern'),
+])}
 
 <section class="alb" id="editii">
 <div class="cutie sectiune">

@@ -10,9 +10,14 @@ AICI = os.path.dirname(os.path.abspath(__file__))
 
 TIPARE = {
     'en': [(re.compile(r'^Pornește clipul: (.*)$', re.S), r'Play video: \1'),
-           (re.compile(r'^Poza (\d+) din (\d+)$'), r'Photo \1 of \2')],
+           (re.compile(r'^Poza (\d+) din (\d+)$'), r'Photo \1 of \2'),
+           (re.compile(r'^(<a [^>]*>)Vezi traseul pe Bikemap ↗</a>$'), r'\1View the route on Bikemap ↗</a>'),
+           (re.compile(r'^([\d,]+) km · ([\d.]+) m urcare$'),
+            lambda m: m.group(1).replace(',', '.') + ' km · ' + m.group(2).replace('.', ',') + ' m of climbing')],
     'nl': [(re.compile(r'^Pornește clipul: (.*)$', re.S), r'Video afspelen: \1'),
-           (re.compile(r'^Poza (\d+) din (\d+)$'), r'Foto \1 van \2')],
+           (re.compile(r'^Poza (\d+) din (\d+)$'), r'Foto \1 van \2'),
+           (re.compile(r'^(<a [^>]*>)Vezi traseul pe Bikemap ↗</a>$'), r'\1Route bekijken op Bikemap ↗</a>'),
+           (re.compile(r'^([\d,]+) km · ([\d.]+) m urcare$'), r'\1 km · \2 hoogtemeters')],
 }
 
 
@@ -99,6 +104,7 @@ def main(out, domeniu, pagini):
             sursa = os.path.normpath(os.path.join(out, cale.strip('/'), 'index.html'))
             pagina(sursa, cale, limba, dictionar, domeniu, lipsa)
         print(f'{limba}: {len(pagini)} pagini', '' if not lipsa else f'— {len(lipsa)} texte fără traducere:')
+        json.dump(sorted(lipsa), open(f'/tmp/lipsa-{limba}.json', 'w'), ensure_ascii=False)  # LIPSA_JSON
         for t in sorted(lipsa):
             print('   ', t[:120])
     # harta site-ului cu toate limbile
