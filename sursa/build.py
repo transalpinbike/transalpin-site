@@ -1,0 +1,777 @@
+"""Generează paginile site-ului transalpin.ro în folderul ../site.
+Paginile au antet, subsol și banner comune; conținutul fiecărei pagini e mai jos."""
+import os, html
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site')
+DOMENIU = 'https://transalpin.ro'
+FB_ASOC = 'https://www.facebook.com/TransAlpinBikeMarathon'
+FB_SALINE = 'https://www.facebook.com/Calatorie'
+YOUTUBE = 'https://www.youtube.com/@TransAlpinBike'
+EMAIL = 'transalpinbike@yahoo.com'
+
+MENIU = [
+    ('/despre/', 'Despre noi'),
+    ('/maraton-ranca/', 'Rânca'),
+    ('/salina-slanic/', 'Slănic'),
+    ('/targu-ocna/', 'Târgu Ocna'),
+    ('/rezultate/', 'Rezultate'),
+    ('/galerie/', 'Galerie'),
+    ('/parteneri/', 'Parteneri'),
+    ('/contact/', 'Contact'),
+]
+
+SIGLA = ('<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false">'
+         '<path d="M3 27 L13 11 L19 20 L23 14 L33 27 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'
+         '<path d="M3 31 H33" stroke="#C23B14" stroke-width="2.5"/></svg>')
+
+def e(s):
+    return html.escape(s, quote=True)
+
+def img(nume, alt, cls='', mic=False, lazy=True, extra=''):
+    f = f'/assets/img/{nume}{"-640" if mic else ""}.jpg'
+    c = f' class="{cls}"' if cls else ''
+    l = ' loading="lazy" decoding="async"' if lazy else ''
+    return f'<img src="{f}" alt="{e(alt)}"{c}{l}{extra}>'
+
+def figura(nume, alt, credit, cls='', mic=True, extra_fig=''):
+    if 'mare' in extra_fig: mic = False
+    return (f'<figure{extra_fig}>{img(nume, alt, "rotunjit " + cls, mic=mic)}'
+            f'<figcaption>{credit}</figcaption></figure>')
+
+def clip(yt, titlu, poster, poster_alt, legenda):
+    return f'''<div>
+<div class="clip" data-youtube="{yt}" data-titlu="{e(titlu)}">
+{img(poster, poster_alt, mic=True)}
+<button type="button" class="clip-pornire" data-actiune="porneste" aria-label="Pornește clipul: {e(titlu)}"><span class="clip-play" aria-hidden="true"></span><span class="clip-eticheta">{e(titlu)}</span></button>
+<div class="clip-acord" role="dialog" aria-label="Acord pentru YouTube">
+<p>Clipul e găzduit pe YouTube (Google). Când îl pornești, YouTube primește adresa ta IP și poate salva cookie-uri în browser.</p>
+<div class="butoane"><button type="button" class="buton buton-plin" data-actiune="accepta-clip">Sunt de acord, pornește clipul</button><button type="button" class="buton buton-contur" data-actiune="renunta-clip">Nu acum</button></div>
+<p class="mic"><a href="/confidentialitate/">Detalii despre clipuri și cookie-uri</a></p>
+</div>
+</div>
+<p class="clip-legenda">{legenda}</p>
+</div>'''
+
+def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
+    url = DOMENIU + cale
+    meniu = ''.join(
+        '<li><a href="' + h + '"' + (' aria-current="page"' if h == activ else '') + '>' + t + '</a></li>' for h, t in MENIU)
+    titlu_complet = titlu if titlu.startswith('TransAlpin Bike') else f'{titlu} · TransAlpin Bike'
+    doc = f'''<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titlu_complet)}</title>
+<meta name="description" content="{e(descriere)}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="TransAlpin Bike">
+<meta property="og:title" content="{e(titlu_complet)}">
+<meta property="og:description" content="{e(descriere)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{DOMENIU}/assets/img/{og}.jpg">
+<meta name="theme-color" content="#121417">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="sari" href="#continut">Sari la conținut</a>
+<header class="cutie antet">
+<a class="sigla" href="/" aria-label="TransAlpin Bike, prima pagină">{SIGLA}<span>TransAlpin Bike</span></a>
+<nav class="meniu meniu-desktop" aria-label="Meniu principal"><ul>{meniu}</ul></nav>
+<details class="meniu meniu-mobil"><summary>Meniu</summary><nav aria-label="Meniu principal"><ul>{meniu}</ul></nav></details>
+</header>
+<main id="continut">
+{continut}
+</main>
+<footer class="intunecat">
+<div class="cutie subsol">
+<div class="coloane">
+<div>
+<h2>Asociația Sportivă TransAlpin Bike</h2>
+<p>Str. Tudor Vladimirescu nr. 89A, Târgu Jiu, jud. Gorj<br>CIF 28949944 · Registrul Asociațiilor și Fundațiilor Gorj, nr. 76/11.07.2011</p>
+</div>
+<div>
+<h2>Scrie-ne</h2>
+<ul>
+<li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+<li><a href="{FB_ASOC}" rel="noopener">Facebook · TransAlpin Bike</a></li>
+<li><a href="{FB_SALINE}" rel="noopener">Facebook · concursurile din saline</a></li>
+<li><a href="{YOUTUBE}" rel="noopener">YouTube · TransAlpinBike</a></li>
+</ul>
+</div>
+<div>
+<h2>Concursuri</h2>
+<ul>
+<li><a href="/maraton-ranca/">TransAlpin Bike Marathon</a></li>
+<li><a href="/salina-slanic/">Călătorie spre Centrul Pământului</a></li>
+<li><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></li>
+<li><a href="/rezultate/">Rezultate</a></li>
+</ul>
+</div>
+</div>
+<div class="jos">
+<span>© Asociația Sportivă TransAlpin Bike, din 2011</span>
+<span><a href="/confidentialitate/">Confidențialitate</a> · <button type="button" data-actiune="setari">Setări clipuri YouTube</button></span>
+</div>
+</div>
+</footer>
+<div class="banner-acord" id="banner-acord" role="region" aria-label="Acord pentru clipuri" hidden>
+<p><strong>Site-ul nostru nu folosește cookie-uri proprii.</strong></p>
+<p>Pe această pagină sunt clipuri de pe YouTube. Le încărcăm doar dacă ești de acord, pentru că YouTube poate salva cookie-uri. <a href="/confidentialitate/">Detalii</a></p>
+<div class="butoane"><button type="button" class="buton buton-plin" data-actiune="accepta">Accept clipurile YouTube</button><button type="button" class="buton buton-contur" data-actiune="refuza">Nu, mulțumesc</button></div>
+</div>
+</body>
+</html>
+'''
+    dest = os.path.join(OUT, cale.strip('/'), 'index.html') if cale != '/404.html' else os.path.join(OUT, '404.html')
+    os.makedirs(os.path.dirname(dest), exist_ok=True)
+    open(dest, 'w', encoding='utf-8').write(doc)
+    return cale
+
+PAGINI = []
+
+# ---------------------------------------------------------------- Acasă
+acasa = f'''
+<section class="cutie" aria-label="Prezentare">
+<div class="erou">
+{img('tunel-trotus-2018', 'Concurent cu frontala aprinsă, pe bicicletă, în tunelul Minei Trotuș', lazy=False, extra=' fetchpriority="high"')}
+<p class="credit">Foto Daniel Colceru · Târgu Ocna 2018</p>
+<div class="erou-text">
+<p class="supratitlu">Asociația Sportivă TransAlpin Bike · din 2011</p>
+<h1>De la 2.171 m altitudine la 240 m sub pământ</h1>
+<p>Organizăm concursuri de mountain bike și alergare pe trasee care nu se repetă nicăieri: pe creasta Parângului și prin tunelurile salinelor.</p>
+<div class="butoane"><a class="buton buton-plin" href="#concursuri">Vezi concursurile</a><a class="buton buton-contur" href="/despre/">Povestea noastră</a></div>
+</div>
+</div>
+</section>
+
+<section class="cutie" aria-label="În cifre">
+<ul class="cifre">
+<li><strong>11</strong><span>ediții de concurs, 2011–2018</span></li>
+<li><strong>3</strong><span>concursuri: Rânca, Slănic Prahova, Târgu Ocna</span></li>
+<li><strong>2013</strong><span>primul concurs MTB într-o salină din România</span></li>
+<li class="accent"><strong>13.000+</strong><span>fotografii din concursuri pe paginile noastre</span></li>
+</ul>
+</section>
+
+<section class="cutie sectiune" id="concursuri" aria-labelledby="t-concursuri" style="padding-top:24px">
+<h2 id="t-concursuri">Concursurile noastre</h2>
+<p class="introducere text-gri">Trei concursuri, fiecare cu povestea lui. Pe pagina fiecăruia găsești traseul, edițiile și rezultatele.</p>
+<div class="carduri" style="margin-top:32px">
+<article class="card">
+{img('ranca-marcaj-2013', 'Săgeată portocalie de marcaj pe stâncă, pe creasta Parângului', mic=True)}
+<div class="card-text">
+<p class="supratitlu">Rânca, Munții Parâng · 2011–2013</p>
+<h3>TransAlpin Bike Marathon</h3>
+<p>Cel mai înalt maraton MTB din țară: 55 km și peste 2.000 m diferență de nivel, până la 2.171 m pe creastă. Trasee Marathon, Classic și Family.</p>
+<a class="mai-mult" href="/maraton-ranca/">Istoricul concursului →</a>
+</div>
+</article>
+<article class="card">
+{img('slanic-start-2015', 'Startul concursului în Salina Slănic, cu frontalele aprinse', mic=True)}
+<div class="card-text">
+<p class="supratitlu">Salina Slănic Prahova · 2013, 2015</p>
+<h3>Călătorie spre Centrul Pământului</h3>
+<p>Cross-country în plină iarnă, la 208 m adâncime. Primul concurs de mountain bike ținut într-o salină din România.</p>
+<a class="mai-mult" href="/salina-slanic/">Istoricul concursului →</a>
+</div>
+</article>
+<article class="card intunecat">
+{img('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului Târgu Ocna', mic=True)}
+<div class="card-text">
+<p class="supratitlu">Târgu Ocna · 2013–2018</p>
+<h3>Călătorie între Cer și Pământ</h3>
+<p>MTB 120 de minute și trail run, pe o tură de 15 km: jumătate la suprafață, jumătate prin salină, cu trecere prin clădirea Primăriei.</p>
+<a class="mai-mult" href="/targu-ocna/">Pagina concursului →</a>
+</div>
+</article>
+</div>
+</section>
+
+<section class="intunecat" aria-labelledby="t-poveste">
+<div class="cutie sectiune doua">
+<div>
+<h2 id="t-poveste">Povestea noastră</h2>
+<p class="text-gri">TransAlpin Bike a pornit în 2011 la Rânca, cu un maraton de mountain bike în Munții Parâng, organizat cu sprijinul Salvamont Gorj. Chiar la prima ediție, o furtună cu fulgere ne-a obligat să oprim cursa pe creastă.</p>
+<p class="text-gri">În 2013 am coborât cu bicicletele în Salina Slănic Prahova, la primul concurs MTB ținut într-o salină din România. Au urmat șase ediții la Târgu Ocna, împreună cu SALROM și Primăria Târgu Ocna, iar din 2017 și concursuri de alergare.</p>
+<p class="text-gri">La fiecare concurs ne dorim aceleași trei lucruri: un traseu frumos, o organizare bună și prietenie.</p>
+<a class="buton buton-contur" href="/despre/">Citește toată povestea</a>
+</div>
+{clip('Go3didMkpVw', 'Teaser Călătorie între Cer și Pământ 2013', 'video-targu-ocna-2013', 'Cicliști în galeria salinei, imagine din clip', 'Teaser Călătorie între Cer și Pământ 2013 · peste 5.800 de vizionări')}
+</div>
+</section>
+
+<section class="cutie sectiune" aria-labelledby="t-ani">
+<h2 id="t-ani">Ediții, an de an</h2>
+<div class="tabel-cutie">
+<table>
+<caption>Toate edițiile ținute. Fiecare concurs își numără edițiile separat.</caption>
+<thead><tr><th scope="col">An</th><th scope="col">Concurs</th><th scope="col">Loc</th><th scope="col">Ediția</th></tr></thead>
+<tbody>
+<tr><td>2018</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>a 6-a</td></tr>
+<tr><td>2017</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>a 5-a</td></tr>
+<tr><td>2016</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>a 4-a</td></tr>
+<tr><td>2015</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>a 3-a</td></tr>
+<tr><td>2015</td><td><a href="/salina-slanic/">Călătorie spre Centrul Pământului</a></td><td>Slănic Prahova</td><td>a 2-a</td></tr>
+<tr><td>2014</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>a 2-a</td></tr>
+<tr><td>2013</td><td><a href="/maraton-ranca/">TransAlpin Bike Marathon</a></td><td>Rânca</td><td>a 3-a</td></tr>
+<tr><td>2013</td><td><a href="/targu-ocna/">Călătorie între Cer și Pământ</a></td><td>Târgu Ocna</td><td>prima</td></tr>
+<tr><td>2013</td><td><a href="/salina-slanic/">Călătorie spre Centrul Pământului</a></td><td>Slănic Prahova</td><td>prima</td></tr>
+<tr><td>2012</td><td><a href="/maraton-ranca/">TransAlpin Bike Marathon</a></td><td>Rânca</td><td>a 2-a</td></tr>
+<tr><td>2011</td><td><a href="/maraton-ranca/">TransAlpin Bike Marathon</a></td><td>Rânca</td><td>prima</td></tr>
+</tbody>
+</table>
+</div>
+<div class="butoane"><a class="buton buton-contur" href="/rezultate/">Rezultate și câștigători</a></div>
+</section>
+
+<section class="cutie sectiune" aria-labelledby="t-galerie" style="padding-top:0">
+<h2 id="t-galerie">Galerie</h2>
+<div class="galerie">
+{figura('piata-primariei-2014', 'Piața Primăriei din Târgu Ocna văzută de sus, în ziua concursului', 'Foto Cristian Vasile · Târgu Ocna 2014')}
+{figura('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului', 'Rânca 2011')}
+{figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal, printre flori galbene', 'Foto Mihai Deneș · Târgu Ocna 2015')}
+{figura('start-mtb-2014', 'Startul cursei MTB din Piața Primăriei', 'Foto Cristian Vasile · Târgu Ocna 2014')}
+{figura('ranca-pluton-2013', 'Pluton de concurenți la urcare, Rânca 2013', 'Foto Petruț Floroiu · Rânca 2013')}
+{figura('slanic-sala-2015', 'Cicliști în sala mare a Salinei Slănic', 'Foto Cristian Vasile · Slănic 2015')}
+</div>
+<div class="butoane"><a class="buton buton-contur" href="/galerie/">Toate fotografiile și clipurile</a></div>
+</section>
+'''
+PAGINI.append(pagina('/', 'TransAlpin Bike — concursuri de mountain bike și alergare',
+    'Asociația Sportivă TransAlpin Bike organizează din 2011 concursuri de MTB și alergare: TransAlpin Bike Marathon la Rânca și concursurile din salinele Slănic Prahova și Târgu Ocna.',
+    acasa))
+
+# ---------------------------------------------------------------- Despre
+despre = f'''
+<section class="cutie antet-pagina">
+<p class="supratitlu">Despre noi</p>
+<h1>Trasee care nu se repetă nicăieri</h1>
+<p class="introducere text-gri">Asociația Sportivă TransAlpin Bike e din Târgu Jiu și organizează din 2011 concursuri de mountain bike și alergare. Am dus cursele de la cel mai înalt maraton MTB din țară până la 240 m sub pământ.</p>
+</section>
+
+<section class="cutie doua" style="padding-bottom:64px">
+<div>
+<h2>Povestea</h2>
+<p>Primul concurs a fost TransAlpin Bike Marathon, pe 14 august 2011, la Rânca, în Munții Parâng, cu sprijinul Salvamont Gorj. Pregătirile au durat șapte luni și a muncit la ele toată familia. La start au fost aproape 250 de înscriși, iar pe creastă i-a prins o furtună cu fulgere. Am oprit cursa la Vârful Păpușa, iar oamenii Salvamont au verificat că nu mai rămăsese nimeni pe munte.</p>
+<p>Maratonul a mai avut două ediții, în 2012 și 2013, cu traseul refăcut și cu tot mai mulți participanți. Fiecare se încheia cu tocană la ceaun, premiere și diplome pentru toți cei care terminau cursa.</p>
+<p>Ideea concursurilor din saline a venit în 2012, la o vizită în Salina Slănic Prahova. Împreună cu SALROM, pe 24 februarie 2013, am organizat acolo primul concurs de mountain bike ținut într-o salină din România. În același an a pornit și Călătorie între Cer și Pământ, la Târgu Ocna, unde traseul iese din salină, urcă pe dealuri și trece chiar prin clădirea Primăriei. Concursul a avut șase ediții până în 2018, iar din 2017 a avut și probe de alergare.</p>
+<p>Între 2019 și 2021 activitatea s-a oprit din cauza pandemiei. Ediția din mai 2022 a fost anunțată, dar nu s-a mai putut ține.</p>
+</div>
+<figure>
+{img('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului, la prima ediție', 'rotunjit', mic=False)}
+<figcaption>Prima ediție, Rânca 2011</figcaption>
+</figure>
+</section>
+
+<section class="alb">
+<div class="cutie sectiune">
+<h2>Ce ne deosebește</h2>
+<div class="povesti" style="margin-top:24px">
+<div class="poveste"><h3>Cel mai înalt</h3><p>TransAlpin Bike Marathon urca până la 2.171 m, pe creasta Parângului: maratonul MTB cu cea mai mare altitudine din țară.</p></div>
+<div class="poveste"><h3>Primul în salină</h3><p>Pe 24 februarie 2013, în Salina Slănic Prahova, la 208 m adâncime, a avut loc primul concurs de mountain bike ținut într-o salină din România.</p></div>
+<div class="poveste"><h3>Sus și jos în aceeași tură</h3><p>La Târgu Ocna, aceeași tură trece la suprafață și în subteran, până la 240 m adâncime, și prin clădirea Primăriei.</p></div>
+<div class="poveste"><h3>Oameni, nu doar cronometre</h3><p>Salvamont pe traseu, elevii din Slănic invitați la concurs și o diplomă specială pentru cel mai vârstnic participant.</p></div>
+</div>
+</div>
+</section>
+
+<section class="cutie sectiune doua">
+<div>
+<h2>Cine suntem</h2>
+<p>Asociația a fost înființată de Paul Drăgan, care organizează de atunci toate concursurile noastre. Alături de noi au fost, an de an, voluntari, Salvamont Gorj, cronometrorii, fotografii și partenerii care ne-au deschis porțile salinelor.</p>
+<p>Am avut și o echipă de triatlon în ștafetă: în 2012 a urcat pe podium, pe locul 3, la competiția „Fără Asfalt” de la 2 Mai.</p>
+<p><a href="/parteneri/">Partenerii noștri de-a lungul anilor →</a></p>
+</div>
+<div>
+<h2>Date de identificare</h2>
+<div class="tabel-cutie">
+<table style="min-width:0">
+<tbody>
+<tr><th scope="row">Denumire</th><td>Asociația Sportivă TransAlpin Bike</td></tr>
+<tr><th scope="row">Sediu</th><td>Str. Tudor Vladimirescu nr. 89A, Târgu Jiu, jud. Gorj</td></tr>
+<tr><th scope="row">CIF</th><td>28949944</td></tr>
+<tr><th scope="row">Registru</th><td>Registrul Asociațiilor și Fundațiilor Gorj, nr. 76 din 11.07.2011</td></tr>
+<tr><th scope="row">E-mail</th><td><a href="mailto:{EMAIL}">{EMAIL}</a></td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+'''
+PAGINI.append(pagina('/despre/', 'Despre noi',
+    'Povestea Asociației Sportive TransAlpin Bike: de la maratonul MTB de la Rânca, din 2011, la primele concursuri de mountain bike din salinele României.',
+    despre, '/despre/'))
+
+# ---------------------------------------------------------------- Rânca
+ranca = f'''
+<section class="intunecat">
+<div class="cutie antet-pagina antet-concurs">
+<div>
+<p class="supratitlu">Rânca, Munții Parâng · 3 ediții, 2011–2013</p>
+<h1>TransAlpin Bike Marathon</h1>
+<p class="introducere text-gri">Maraton de mountain bike cu start și sosire în stațiunea Rânca, la 1.600 m. Traseul cobora prin păduri spre Baia de Fier, urma valea Galbenului, apoi urca pe creasta Parângului, peste 2.100 m.</p>
+</div>
+{figura('ranca-marcaj-2013', 'Săgeată portocalie de marcaj pe stâncă, pe creasta Parângului', 'Foto Dragoș Constantin · 2013', mic=False)}
+</div>
+</section>
+
+<section class="cutie" aria-label="Traseul în cifre">
+<ul class="cifre">
+<li><strong>2.171 m</strong><span>cel mai înalt punct al traseului</span></li>
+<li><strong>55 km</strong><span>traseul Marathon</span></li>
+<li><strong>+2.000 m</strong><span>diferență de nivel la Marathon, în 2013</span></li>
+<li class="accent"><strong>3 trasee</strong><span>Marathon, Classic și Family</span></li>
+</ul>
+</section>
+
+<section class="cutie sectiune doua" style="padding-top:16px">
+<div>
+<h2>Traseele</h2>
+<p><strong>Marathon</strong> — 55 km și peste 2.000 m urcare, cu trecere pe creastă până la 2.171 m.</p>
+<p><strong>Classic</strong> — 30–35 km și circa 1.200 m urcare, pentru cei care vor o zi grea, dar nu atât de lungă.</p>
+<p><strong>Family</strong> — 10–11 km, pentru un părinte și un copil sub 14 ani, care pedalează împreună.</p>
+<p class="text-gri">Clasamentele se făceau pe categorii de vârstă, după regulamentul Federației Române de Ciclism. Cronometrajul a fost electronic, cu cip, iar în 2013 am avut și urmărire în direct.</p>
+</div>
+{clip('RaiQMmwF7DA', 'Recunoaștere traseu TransAlpin Bike Marathon 2013', 'ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Recunoașterea traseului, 2013')}
+</section>
+
+<section class="alb">
+<div class="cutie sectiune">
+<h2>Edițiile</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigător Marathon</th><th scope="col">Câștigător Classic</th></tr></thead>
+<tbody>
+<tr><td>a 3-a</td><td>duminică, 11 august 2013</td><td>246 de înscriși</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
+<tr><td>a 2-a</td><td>duminică, 12 august 2012</td><td>175 de înscriși</td><td>Marius Petrache, 3:08:57</td><td>Norbert Szentes, 2:04:45</td></tr>
+<tr><td>prima</td><td>duminică, 14 august 2011</td><td>248 de înscriși</td><td>Marian Frunzeanu, 3:09:00</td><td>Bogdan Vlad, 2:00:52</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mic text-gri" style="margin-top:12px">În 2011, cursa Marathon a fost oprită pe creastă din cauza furtunii. Clasamentele complete sunt pe pagina <a href="/rezultate/">Rezultate</a>.</p>
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Trei ediții, trei povești</h2>
+<div class="povesti" style="margin-top:24px">
+<div class="poveste"><h3>2011 · Furtuna de pe creastă</h3><p>La scurt timp după start, un fulger a lovit chiar zona traseului din golul alpin. Am oprit cursa la Vârful Păpușa și l-am anunțat acolo pe primul sosit, Marian Frunzeanu, că a câștigat. Salvamont Gorj i-a ajutat pe concurenții prinși pe munte.</p></div>
+<div class="poveste"><h3>2012 · Traseul refăcut</h3><p>Am scos coborârea spre Peștera Muierii, pe care în 2011 aproape nimeni n-o putuse face pe bicicletă, și urcarea cu bicicleta împinsă de la finalul traseului Classic. Am pregătit și o variantă pentru vreme rea.</p></div>
+<div class="poveste"><h3>2013 · Cel mai înalt concurs din țară</h3><p>Start la 1.600 m și creasta la 2.171 m. Pe platoul Parângului erau 8°C, iar jos, în vale, până la 30°C. Dacia a fost mașina oficială a concursului.</p></div>
+</div>
+</section>
+
+<section class="cutie sectiune doua" style="padding-top:0">
+{clip('aqrYHRznuwE', 'TransAlpin Bike Marathon 2011', 'ranca-2011', 'Pluton de cicliști pe platoul Parângului', 'Imagini de la prima ediție, 2011')}
+{clip('vS0vwGPm-rY', 'Spot Kiss FM — TransAlpin Bike Marathon 2012', 'ranca-marcaj-2013', 'Marcaj de traseu pe creasta Parângului', 'Spotul radio pentru ediția 2012')}
+</section>
+
+<section class="cutie sectiune" style="padding-top:0">
+<h2>Fotografii</h2>
+<div class="galerie">
+{figura('ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Foto Petruț Floroiu · 2013')}
+{figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011')}
+{figura('ranca-marcaj-2013', 'Marcaj de traseu pe stâncă', 'Foto Dragoș Constantin · 2013')}
+</div>
+<p style="margin-top:16px"><a href="{FB_ASOC}" rel="noopener">Albumele complete, pe pagina noastră de Facebook →</a></p>
+</section>
+'''
+PAGINI.append(pagina('/maraton-ranca/', 'TransAlpin Bike Marathon — Rânca',
+    'TransAlpin Bike Marathon, Rânca, Munții Parâng: maratonul MTB cu cea mai mare altitudine din țară, 2.171 m. Trasee, ediții 2011–2013, câștigători.',
+    ranca, '/maraton-ranca/', og='ranca-marcaj-2013'))
+
+# ---------------------------------------------------------------- Slănic
+slanic = f'''
+<section class="intunecat">
+<div class="cutie antet-pagina antet-concurs">
+<div>
+<p class="supratitlu">Salina Slănic Prahova · 2 ediții, 2013 și 2015</p>
+<h1>Călătorie spre Centrul Pământului</h1>
+<p class="introducere text-gri">Cross-country în sala Unirea a Salinei Slănic, la 208 m adâncime. Pe 24 februarie 2013, aici s-a ținut primul concurs de mountain bike dintr-o salină din România.</p>
+</div>
+{figura('slanic-start-2015', 'Startul concursului în salină, cu frontalele aprinse, sub lumină mov', 'Foto Cristian Vasile · 2015', mic=False)}
+</div>
+</section>
+
+<section class="cutie" aria-label="Concursul în cifre">
+<ul class="cifre">
+<li><strong>−208 m</strong><span>adâncimea sălii Unirea</span></li>
+<li><strong>12°C</strong><span>în salină, iarnă și vară</span></li>
+<li><strong>3,1 km</strong><span>coborâre pe bicicletă, pe spirala de acces</span></li>
+<li class="accent"><strong>2013</strong><span>primul concurs MTB într-o salină din România</span></li>
+</ul>
+</section>
+
+<section class="cutie sectiune doua" style="padding-top:16px">
+<div>
+<h2>Cum se desfășura</h2>
+<p>Concurenții coborau organizat, pe bicicletă, pe spirala de acces de 3,1 km, o zonă închisă publicului. Jos, în sala Unirea, traseul avea ture de circa 3 km și câștiga cine făcea cele mai multe ture în timpul dat.</p>
+<p>Pentru că în salină sunt mereu 12°C, concursul se ținea în plină iarnă, în februarie. Fiecare concurent putea lua gratuit un însoțitor în mină, iar elevii școlii din Slănic au fost invitați să privească.</p>
+<h3 style="margin-top:32px">De unde a pornit ideea</h3>
+<p>În 2012, la o vizită în salină, Paul Drăgan l-a întrebat pe un angajat dacă se poate coborî și altfel decât cu liftul. Așa a început colaborarea cu SALROM, din care au ieșit concursurile din saline.</p>
+</div>
+{clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Clipul concursului din Salina Slănic Prahova')}
+</section>
+
+<section class="alb">
+<div class="cutie sectiune">
+<h2>Edițiile</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
+<tbody>
+<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>peste 150</td><td>Limită de 300 de locuri; validarea numerelor, sâmbătă seara, în parcarea salinei</td></tr>
+<tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>circa 150</td><td>Primul concurs MTB într-o salină din România, filmat de Digi Sport</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mic text-gri" style="margin-top:12px">Organizat împreună cu SALROM — Societatea Națională a Sării.</p>
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Fotografii</h2>
+<div class="galerie">
+{figura('slanic-start-2013', 'Startul primei ediții, sub arcada de start, în lumină mov', 'Foto Dragoș Constantin · 2013')}
+{figura('slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Foto Cristian Vasile · 2015')}
+{figura('slanic-start-2015', 'Plutonul la start, cu frontalele aprinse', 'Foto Cristian Vasile · 2015')}
+</div>
+<p style="margin-top:16px"><a href="{FB_SALINE}" rel="noopener">Albumele complete, pe pagina Facebook a concursurilor din saline →</a></p>
+</section>
+'''
+PAGINI.append(pagina('/salina-slanic/', 'Călătorie spre Centrul Pământului — Salina Slănic',
+    'Călătorie spre Centrul Pământului: primul concurs de mountain bike ținut într-o salină din România, la 208 m adâncime, în Salina Slănic Prahova. Edițiile 2013 și 2015.',
+    slanic, '/salina-slanic/', og='slanic-start-2015'))
+
+# ---------------------------------------------------------------- Târgu Ocna
+ocna = f'''
+<section class="intunecat">
+<div class="cutie antet-pagina antet-concurs">
+<div>
+<p class="supratitlu">Târgu Ocna, Bacău · Mina Trotuș · 7 ediții</p>
+<h1>Călătorie între Cer și Pământ</h1>
+<p class="introducere text-gri">Singurul cross-country din țară care trece și la suprafață, și în subteran. Pleci din Piața Primăriei, cobori 240 m prin tunelul minei, urci pe dealuri până la 533 m și revii în oraș. Tura are 15 km.</p>
+</div>
+{figura('tunel-trotus-2014', 'Ciclist în tunelul Minei Trotuș, pe traseul marcat cu bandă', 'Foto Cristian Vasile · 2014', mic=False)}
+</div>
+</section>
+
+<section class="cutie" aria-label="Traseul în cifre">
+<ul class="cifre">
+<li><strong>15 km</strong><span>o tură, jumătate în subteran</span></li>
+<li><strong>120 min</strong><span>la MTB: câștigă cine face cele mai multe ture</span></li>
+<li><strong>−240 m</strong><span>adâncimea în Mina Trotuș, 12°C</span></li>
+<li><strong>+527 m</strong><span>diferență de nivel pe tură</span></li>
+<li class="accent"><strong>10 · 21 · 42</strong><span>km la trail run, în 2018</span></li>
+</ul>
+</section>
+
+<section class="cutie sectiune doua" style="padding-top:16px">
+<div>
+<h2>Traseul, pas cu pas</h2>
+<ol class="pasi">
+<li><div><strong>Start în Piața Primăriei</strong><p class="text-gri">Din 2014, traseul trece chiar prin clădirea Primăriei, o premieră în România.</p></div></li>
+<li><div><strong>Coborârea în salină</strong><p class="text-gri">Prin depozitele de sare, apoi 3,1 km pe tunelul de acces, până în Mina Trotuș, la 240 m adâncime și 12°C.</p></div></li>
+<li><div><strong>Înapoi la lumină</strong><p class="text-gri">Urcarea pe același tunel, până la ieșirea din mină.</p></div></li>
+<li><div><strong>Dealurile orașului</strong><p class="text-gri">Urcare până la 533 m altitudine, cu priveliște peste Târgu Ocna, apoi coborâre spre Piața Primăriei și o nouă tură.</p></div></li>
+</ol>
+<p class="text-gri" style="margin-top:24px">Lanternele față și spate sunt obligatorii în subteran.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:24px">
+{clip('Go3didMkpVw', 'Teaser Călătorie între Cer și Pământ 2013', 'video-targu-ocna-2013', 'Cicliști în galeria salinei, imagine din clip', 'Teaser 2013 · peste 5.800 de vizionări')}
+<figure>
+{img('harta-targu-ocna', 'Harta turei de 15 km: start în Piața Primăriei, salina, apoi dealurile de la nord de oraș', 'rotunjit', mic=False)}
+<figcaption>Harta turei, cu punctele de control</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="alb" id="editii">
+<div class="cutie sectiune">
+<h2>Edițiile</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Probe</th><th scope="col">Participanți</th></tr></thead>
+<tbody>
+<tr><td>a 7-a</td><td>28–29 mai 2022</td><td>Trail 42, 21, 10 km · MTB 120 min</td><td class="anulat">Anulată</td></tr>
+<tr><td>a 6-a</td><td>29–30 septembrie 2018</td><td>Trail 42, 21, 10 km · MTB 120 min</td><td>peste 250</td></tr>
+<tr><td>a 5-a</td><td>10–11 iunie 2017</td><td>Trail 5, 10, 21 km · MTB 120 min</td><td>circa 300</td></tr>
+<tr><td>a 4-a</td><td>2 octombrie 2016</td><td>MTB 120 min</td><td>228 de cicliști</td></tr>
+<tr><td>a 3-a</td><td>16 mai 2015</td><td>MTB 120 min</td><td>peste 100</td></tr>
+<tr><td>a 2-a</td><td>22 iunie 2014</td><td>MTB 120 min</td><td>peste 170 de cicliști</td></tr>
+<tr><td>prima</td><td>26 mai 2013</td><td>MTB 120 min</td><td>181 de înscriși</td></tr>
+</tbody>
+</table>
+</div>
+<p class="mic text-gri" style="margin-top:12px">Organizator oficial: SALROM — Societatea Națională a Sării, cu sprijinul Primăriei Târgu Ocna și al Asociației Sportive TransAlpin Bike.</p>
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Din arhivă</h2>
+<div class="galerie">
+{figura('piata-primariei-2014', 'Piața Primăriei din Târgu Ocna văzută de sus, în ziua concursului', 'Foto Cristian Vasile · zona de start, 2014')}
+{figura('start-mtb-2014', 'Startul cursei MTB din Piața Primăriei', 'Foto Cristian Vasile · startul, 2014')}
+{figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal, printre flori galbene', 'Foto Mihai Deneș · 2015')}
+{figura('iesire-tunel-2014', 'Ciclist care iese din tunelul Minei Trotuș', 'Foto George David · 2014')}
+{figura('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', 'Foto Dan Mazilu · 2018')}
+{figura('start-primarie-2014', 'Startul din Piața Primăriei, cu turnul cu ceas', 'Foto George David · 2014')}
+</div>
+</section>
+
+<section class="cutie sectiune doua" style="padding-top:0">
+{clip('qz2qcEdkzvE', 'Călătorie între Cer și Pământ 2015 — prezentare RECcreativ', 'start-primarie-2014', 'Startul din Piața Primăriei', 'Prezentarea concursului, 2015 · RECcreativ')}
+{clip('a33J-0-nEX4', 'Călătorie între Cer și Pământ 2017 — prezentare RECcreativ', 'tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunel', 'Prezentarea concursului, 2017 · RECcreativ')}
+</section>
+'''
+PAGINI.append(pagina('/targu-ocna/', 'Călătorie între Cer și Pământ — Târgu Ocna',
+    'Călătorie între Cer și Pământ, Târgu Ocna: tura de 15 km trece la suprafață și prin Mina Trotuș, la 240 m adâncime. MTB 120 de minute și trail run. Edițiile 2013–2022.',
+    ocna, '/targu-ocna/', og='tunel-trotus-2014'))
+
+# ---------------------------------------------------------------- Rezultate
+rezultate = f'''
+<section class="cutie antet-pagina">
+<p class="supratitlu">Rezultate</p>
+<h1>Câștigători și participanți</h1>
+<p class="introducere text-gri">Pe scurt, pentru fiecare ediție: data, câți au fost la start și cine a câștigat, acolo unde avem clasamentul. Clasamentele complete, pe categorii, le adăugăm pe măsură ce le scoatem din arhivă.</p>
+</section>
+
+<section class="cutie" style="padding-bottom:48px">
+<h2>TransAlpin Bike Marathon · Rânca</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">An</th><th scope="col">Participanți</th><th scope="col">Marathon</th><th scope="col">Classic</th></tr></thead>
+<tbody>
+<tr><td>2013</td><td>246 de înscriși · 45 clasați la Marathon, 118 la Classic, 16 echipe Family</td><td>Daniel Roșioru</td><td>Alexandru Pufan, 2:06:44</td></tr>
+<tr><td>2012</td><td>175 de înscriși · 32 clasați la Marathon, 86 la Classic, plus Family</td><td>Marius Petrache, 3:08:57</td><td>Norbert Szentes, 2:04:45</td></tr>
+<tr><td>2011</td><td>248 de înscriși · 36 clasați la Marathon, 106 la Classic, plus Family</td><td>Marian Frunzeanu, 3:09:00</td><td>Bogdan Vlad, 2:00:52</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="alb">
+<div class="cutie sectiune">
+<h2>Călătorie între Cer și Pământ · Târgu Ocna</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigător MTB</th></tr></thead>
+<tbody>
+<tr><td>a 7-a</td><td>mai 2022</td><td class="anulat">Anulată</td><td>—</td></tr>
+<tr><td>a 6-a</td><td>septembrie 2018</td><td>peste 250</td><td>—</td></tr>
+<tr><td>a 5-a</td><td>iunie 2017</td><td>circa 300, în două zile</td><td>—</td></tr>
+<tr><td>a 4-a</td><td>octombrie 2016</td><td>228 de cicliști</td><td>—</td></tr>
+<tr><td>a 3-a</td><td>mai 2015</td><td>peste 100</td><td>—</td></tr>
+<tr><td>a 2-a</td><td>iunie 2014</td><td>peste 170 de cicliști</td><td>Ilieș Ferencz</td></tr>
+<tr><td>prima</td><td>mai 2013</td><td>181 de înscriși</td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Călătorie spre Centrul Pământului · Slănic Prahova</h2>
+<div class="tabel-cutie">
+<table>
+<thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th></tr></thead>
+<tbody>
+<tr><td>a 2-a</td><td>februarie 2015</td><td>peste 150</td></tr>
+<tr><td>prima</td><td>februarie 2013</td><td>circa 150</td></tr>
+</tbody>
+</table>
+</div>
+<p class="text-gri" style="margin-top:32px">La categoriile de juniori și copii publicăm doar prenumele și inițiala numelui. Ai fost la start și ai clasamentul unei ediții care lipsește aici? <a href="mailto:{EMAIL}">Scrie-ne</a>.</p>
+</section>
+'''
+PAGINI.append(pagina('/rezultate/', 'Rezultate',
+    'Rezultatele concursurilor TransAlpin Bike: câștigători și participanți la Rânca (2011–2013), Slănic Prahova (2013, 2015) și Târgu Ocna (2013–2018).',
+    rezultate, '/rezultate/'))
+
+# ---------------------------------------------------------------- Galerie
+galerie = f'''
+<section class="cutie antet-pagina">
+<p class="supratitlu">Galerie</p>
+<h1>Fotografii și clipuri</h1>
+<p class="introducere text-gri">O selecție din cele peste 13.000 de fotografii făcute la concursurile noastre. Mulțumim fotografilor care ne-au însoțit pe trasee. Albumele complete sunt pe paginile noastre de Facebook.</p>
+<div class="butoane" style="margin-top:8px"><a class="buton buton-contur" href="{FB_SALINE}" rel="noopener">Albume Slănic și Târgu Ocna</a><a class="buton buton-contur" href="{FB_ASOC}" rel="noopener">Albume Rânca</a></div>
+</section>
+
+<section class="cutie" style="padding-bottom:56px">
+<h2>Călătorie între Cer și Pământ · Târgu Ocna</h2>
+<div class="galerie">
+{figura('tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunelul Minei Trotuș', 'Foto Daniel Colceru · 2018')}
+{figura('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', 'Foto Dan Mazilu · 2018')}
+{figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal', 'Foto Mihai Deneș · 2015')}
+{figura('tunel-trotus-2014', 'Ciclist în tunel, pe traseul marcat', 'Foto Cristian Vasile · 2014')}
+{figura('piata-primariei-2014', 'Piața Primăriei văzută de sus', 'Foto Cristian Vasile · 2014')}
+{figura('start-mtb-2014', 'Startul cursei MTB', 'Foto Cristian Vasile · 2014')}
+{figura('iesire-tunel-2014', 'Ieșirea din tunelul Minei Trotuș', 'Foto George David · 2014')}
+{figura('start-primarie-2014', 'Startul din Piața Primăriei, cu turnul cu ceas', 'Foto George David · 2014')}
+</div>
+</section>
+
+<section class="cutie" style="padding-bottom:56px">
+<h2>Călătorie spre Centrul Pământului · Slănic Prahova</h2>
+<div class="galerie">
+{figura('slanic-start-2015', 'Plutonul la start, în lumină mov', 'Foto Cristian Vasile · 2015')}
+{figura('slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Foto Cristian Vasile · 2015')}
+{figura('slanic-start-2013', 'Startul primei ediții', 'Foto Dragoș Constantin · 2013')}
+</div>
+</section>
+
+<section class="cutie" style="padding-bottom:56px">
+<h2>TransAlpin Bike Marathon · Rânca</h2>
+<div class="galerie">
+{figura('ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Foto Petruț Floroiu · 2013')}
+{figura('ranca-marcaj-2013', 'Marcaj pe creasta Parângului', 'Foto Dragoș Constantin · 2013')}
+{figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011')}
+</div>
+</section>
+
+<section class="intunecat">
+<div class="cutie sectiune">
+<h2>Clipuri</h2>
+<div class="doua" style="margin-top:24px">
+{clip('Go3didMkpVw', 'Teaser Călătorie între Cer și Pământ 2013', 'video-targu-ocna-2013', 'Cicliști în galeria salinei', 'Târgu Ocna 2013 · teaser')}
+{clip('soFg25fsMcI', 'Călătorie spre Centrul Pământului — Salina Slănic Prahova', 'slanic-sala-2015', 'Cicliști în sala mare a salinei', 'Salina Slănic Prahova')}
+{clip('RaiQMmwF7DA', 'Recunoaștere traseu TransAlpin Bike Marathon 2013', 'ranca-pluton-2013', 'Pluton la urcare', 'Rânca 2013 · recunoașterea traseului')}
+{clip('a33J-0-nEX4', 'Călătorie între Cer și Pământ 2017 — prezentare RECcreativ', 'tunel-trotus-2018', 'Concurent în tunel', 'Târgu Ocna 2017 · RECcreativ')}
+</div>
+<p style="margin-top:24px"><a href="{YOUTUBE}" rel="noopener">Toate clipurile, pe canalul nostru de YouTube →</a></p>
+</div>
+</section>
+'''
+PAGINI.append(pagina('/galerie/', 'Galerie',
+    'Fotografii și clipuri de la concursurile TransAlpin Bike: Rânca, Salina Slănic Prahova și Târgu Ocna.',
+    galerie, '/galerie/'))
+
+# ---------------------------------------------------------------- Parteneri
+def etichete(lista):
+    return '<ul class="etichete">' + ''.join(f'<li>{x}</li>' for x in lista) + '</ul>'
+
+parteneri = f'''
+<section class="cutie antet-pagina">
+<p class="supratitlu">Parteneri și presă</p>
+<h1>Alături de noi, de-a lungul anilor</h1>
+<p class="introducere text-gri">Concursurile noastre n-ar fi existat fără instituțiile, firmele și redacțiile de mai jos. Le mulțumim tuturor.</p>
+</section>
+
+<section class="cutie" style="padding-bottom:48px">
+<h2>Parteneri instituționali</h2>
+{etichete(['SALROM — Societatea Națională a Sării', 'Primăria Târgu Ocna', 'Consiliul Județean Gorj', 'Salvamont Gorj', 'Primăria Baia de Fier', 'Inspectoratul de Poliție Județean Gorj', 'Poliția Târgu Ocna', 'IGSU', 'Jandarmeria Montană', 'Federația Română de Ciclism', 'Federația Română de Atletism'])}
+</section>
+
+<section class="alb">
+<div class="cutie sectiune">
+<h2>Sponsori</h2>
+<h3 style="margin-top:24px">TransAlpin Bike Marathon, Rânca 2011–2013</h3>
+{etichete(['Dacia', 'Vittel', 'Corny', 'Haribo', 'High5', 'Heineken', 'Ciuc Radler', 'Sony', 'King Oscar', 'Chio Chips', 'True Energy', 'Giant România', 'BikeXpert', 'Moș Ion Roată', 'Nutricult', 'Artego Târgu Jiu', 'Grupul Anna Târgu Jiu', 'Casa Montana Rânca', 'Pensiunea Panoramic', 'Cabana Teleski', 'Pensiunea Ina', 'IMB Broker', 'iStickIt'])}
+<h3 style="margin-top:32px">Concursurile din saline, 2013–2018</h3>
+{etichete(['Giant', 'PowerBar', 'Garrone', 'Isostar', 'Gold Nutrition', 'Ciuc Radler Zero', 'BikeXpert', 'Himalaya', '720armour', 'Mobility Shop', 'Cyberguard'])}
+</div>
+</section>
+
+<section class="cutie sectiune">
+<h2>Parteneri media</h2>
+{etichete(['Digi Sport', 'Digi24', 'Radio România Iași', 'Radio România Actualități', 'Kiss FM', 'Bike FM', 'Kit Radio/TV', 'Gazeta de Sud', 'Ziarul de Bacău', 'Sport Băcăul', 'Informatorul Moldovei', 'Arena Vâlceană', 'Informația Harghitei', 'TopGear', 'InSport', 'Sport în Gorj', 'dirtbike.ro', 'freerider.ro', 'ciclism.ro', 'adrenallina.ro', 'RunningMag', 'alerg.ro', 'Diva în bocanci', 'Dor de ducă', 'Profit', 'i-Reporter'])}
+<p class="text-gri" style="margin-top:32px">Vrei să fii alături de noi la edițiile viitoare? <a href="/contact/">Scrie-ne</a>.</p>
+</section>
+'''
+PAGINI.append(pagina('/parteneri/', 'Parteneri și presă',
+    'Partenerii instituționali, sponsorii și partenerii media ai concursurilor TransAlpin Bike, din 2011 până în 2018.',
+    parteneri, '/parteneri/'))
+
+# ---------------------------------------------------------------- Contact
+contact = f'''
+<section class="cutie antet-pagina">
+<p class="supratitlu">Contact</p>
+<h1>Scrie-ne</h1>
+<p class="introducere text-gri">Pentru întrebări despre concursuri, parteneriate sau fotografii din arhivă, scrie-ne pe e-mail sau pe Facebook.</p>
+</section>
+
+<section class="cutie doua" style="padding-bottom:80px">
+<div>
+<h2>E-mail și rețele</h2>
+<p style="font-size:21px;font-weight:600"><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<ul style="padding-left:20px">
+<li><a href="{FB_ASOC}" rel="noopener">Facebook · Asociația Sportivă TransAlpin Bike</a></li>
+<li><a href="{FB_SALINE}" rel="noopener">Facebook · Călătorie spre Centrul Pământului (concursurile din saline)</a></li>
+<li><a href="{YOUTUBE}" rel="noopener">YouTube · TransAlpinBike</a></li>
+</ul>
+</div>
+<div>
+<h2>Datele asociației</h2>
+<p>Asociația Sportivă TransAlpin Bike<br>
+Str. Tudor Vladimirescu nr. 89A<br>
+Târgu Jiu, jud. Gorj</p>
+<p class="text-gri">CIF 28949944<br>Registrul Asociațiilor și Fundațiilor Gorj, nr. 76 din 11.07.2011</p>
+</div>
+</section>
+'''
+PAGINI.append(pagina('/contact/', 'Contact',
+    'Contact Asociația Sportivă TransAlpin Bike: e-mail, Facebook, YouTube și datele de identificare ale asociației.',
+    contact, '/contact/'))
+
+# ---------------------------------------------------------------- Confidențialitate
+conf = f'''
+<section class="cutie antet-pagina" style="max-width:860px">
+<p class="supratitlu">Confidențialitate</p>
+<h1>Ce date folosește acest site</h1>
+<p class="introducere text-gri">Pe scurt: site-ul nu are formulare, conturi, reclame sau statistici de trafic și nu pune cookie-uri proprii. Singura excepție sunt clipurile YouTube, pe care le încărcăm doar dacă ești de acord.</p>
+</section>
+
+<section class="cutie" style="max-width:860px;padding-bottom:80px">
+<h2>Cine răspunde de date</h2>
+<p>Asociația Sportivă TransAlpin Bike, Str. Tudor Vladimirescu nr. 89A, Târgu Jiu, jud. Gorj, CIF 28949944. Ne poți scrie la <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+
+<h2 style="margin-top:40px">Clipurile YouTube</h2>
+<p>Clipurile de pe site sunt găzduite de YouTube (Google Ireland Limited). Până nu le pornești, în locul lor vezi doar o fotografie găzduită pe site-ul nostru și nimic nu se încarcă de la YouTube.</p>
+<p>Dacă accepți, clipul se încarcă de pe youtube-nocookie.com. Din acel moment, YouTube primește adresa ta IP și poate salva cookie-uri în browserul tău, după <a href="https://policies.google.com/privacy?hl=ro" rel="noopener">politica de confidențialitate Google</a>.</p>
+<p>Alegerea ta (de acord sau nu) o ținem doar în browserul tău, ca să nu te întrebăm la fiecare pagină. Nu ajunge la noi. O poți schimba oricând: <button type="button" class="buton buton-contur" data-actiune="setari" style="min-height:44px;padding:0 14px">Schimbă alegerea pentru clipuri</button></p>
+
+<h2 style="margin-top:40px">Fonturi, fotografii și găzduire</h2>
+<p>Fonturile și fotografiile sunt găzduite pe site-ul nostru, nu la terți. Serverul care găzduiește site-ul poate păstra pentru scurt timp, din motive tehnice și de securitate, jurnale cu adresa IP și pagina cerută.</p>
+
+<h2 style="margin-top:40px">Când ne scrii</h2>
+<p>Dacă ne trimiți un e-mail, folosim adresa și mesajul tău doar ca să-ți răspundem.</p>
+
+<h2 style="margin-top:40px">Drepturile tale</h2>
+<p>Ai dreptul să ceri acces la datele tale, corectarea sau ștergerea lor și să te opui folosirii lor. Ne poți scrie la adresa de mai sus. Poți depune o plângere și la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (<a href="https://www.dataprotection.ro" rel="noopener">dataprotection.ro</a>).</p>
+
+<h2 style="margin-top:40px">Fotografiile de la concursuri</h2>
+<p>Dacă apari într-o fotografie de pe site și vrei s-o scoatem, scrie-ne și o retragem.</p>
+</section>
+'''
+PAGINI.append(pagina('/confidentialitate/', 'Confidențialitate',
+    'Ce date folosește site-ul TransAlpin Bike: fără cookie-uri proprii; clipurile YouTube se încarcă doar cu acordul tău.',
+    conf))
+
+# ---------------------------------------------------------------- 404
+nf = '''
+<section class="cutie antet-pagina" style="padding-bottom:120px">
+<p class="supratitlu">Pagina nu există</p>
+<h1>Ai ieșit de pe traseu</h1>
+<p class="introducere text-gri">Pagina pe care o cauți nu mai există sau adresa e greșită. Mulți ne caută după adresele site-urilor vechi; tot ce era acolo e acum aici.</p>
+<div class="butoane"><a class="buton buton-plin" href="/">Înapoi la prima pagină</a><a class="buton buton-contur" href="/targu-ocna/">Călătorie între Cer și Pământ</a></div>
+</section>
+'''
+pagina('/404.html', 'Pagina nu există', 'Pagina căutată nu există pe site-ul TransAlpin Bike.', nf)
+
+# ---------------------------------------------------------------- fișiere de serviciu
+open(os.path.join(OUT, 'favicon.svg'), 'w').write(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect width="36" height="36" rx="6" fill="#121417"/>'
+    '<path d="M5 25 L13 12 L18 19.5 L22 15 L31 25 Z" fill="none" stroke="#F2F3EF" stroke-width="2.6" stroke-linejoin="round"/>'
+    '<path d="M5 29 H31" stroke="#E0532B" stroke-width="2.6"/></svg>')
+open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {DOMENIU}/sitemap.xml\n')
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    ''.join(f'  <url><loc>{DOMENIU}{p}</loc></url>\n' for p in PAGINI) + '</urlset>\n')
+print('pagini:', len(PAGINI) + 1)
