@@ -222,7 +222,7 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 </footer>
 <div class="banner-acord" id="banner-acord" role="region" aria-label="Acord pentru clipuri" hidden>
 <p><strong>Site-ul nostru nu folosește cookie-uri proprii.</strong></p>
-<p>Pe această pagină sunt clipuri de pe YouTube. Le încărcăm doar dacă ești de acord, pentru că YouTube poate salva cookie-uri. <a href="/confidentialitate/">Detalii</a></p>
+<p>Pe site sunt clipuri de pe YouTube. Le încărcăm doar dacă ești de acord, pentru că YouTube poate salva cookie-uri. <a href="/confidentialitate/">Detalii</a></p>
 <div class="butoane"><button type="button" class="buton buton-plin" data-actiune="accepta">Accept clipurile YouTube</button><button type="button" class="buton buton-contur" data-actiune="refuza">Nu, mulțumesc</button></div>
 </div>
 </body>
@@ -300,7 +300,7 @@ acasa = f'''
 <li><strong>11</strong><span>ediții de concurs, 2011–2018</span></li>
 <li><strong>3</strong><span>concursuri: Rânca, Slănic Prahova, Târgu Ocna</span></li>
 <li><strong>2013</strong><span>primul concurs MTB într-o salină din România</span></li>
-<li class="accent"><strong>13.000+</strong><span>fotografii din concursuri pe paginile noastre</span></li>
+<li class="accent"><strong>13.000+</strong><span>fotografii din concursuri, în albumele noastre</span></li>
 </ul>
 </section>
 
@@ -310,6 +310,7 @@ acasa = f'''
 <div class="carduri" style="margin-top:32px">
 <article class="card">
 {img('ranca-marcaj-2013', 'Săgeată portocalie de marcaj pe stâncă, pe creasta Parângului', mic=True)}
+<p class="card-credit">Foto Dragoș Constantin · 2013</p>
 <div class="card-text">
 <p class="supratitlu">Rânca, Munții Parâng · 2011–2013</p>
 <h3>TransAlpin Bike Marathon</h3>
@@ -319,6 +320,7 @@ acasa = f'''
 </article>
 <article class="card">
 {img('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul Salinei Slănic', mic=True)}
+<p class="card-credit">Foto Dragoș Constantin · 2015</p>
 <div class="card-text">
 <p class="supratitlu">Salina Slănic Prahova · 2013, 2015</p>
 <h3>Călătorie spre Centrul Pământului</h3>
@@ -328,10 +330,11 @@ acasa = f'''
 </article>
 <article class="card intunecat">
 {img('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului Târgu Ocna', mic=True)}
+<p class="card-credit">Foto Dan Mazilu · 2018</p>
 <div class="card-text">
 <p class="supratitlu">Târgu Ocna · 2013–2018</p>
 <h3>Călătorie între Cer și Pământ</h3>
-<p>MTB 120 de minute și trail run, pe o tură de 15 km: jumătate la suprafață, jumătate prin salină, cu trecere prin clădirea Primăriei.</p>
+<p>MTB 120 de minute și trail run, pe o tură de 15 km: jumătate la suprafață, jumătate prin salină, iar din 2014 și prin clădirea Primăriei.</p>
 <a class="mai-mult" href="/targu-ocna/">Pagina concursului →</a>
 </div>
 </article>
@@ -506,7 +509,7 @@ ranca = f'''
 </tbody>
 </table>
 </div>
-<p class="mic text-gri" style="margin-top:12px">În 2011, cursa Marathon a fost oprită pe creastă din cauza furtunii. Clasamentele complete sunt pe pagina <a href="/rezultate/">Rezultate</a>.</p>
+<p class="mic text-gri" style="margin-top:12px">În 2011, cursa Marathon a fost oprită pe creastă din cauza furtunii. Câștigătorii tuturor edițiilor sunt pe pagina <a href="/rezultate/">Rezultate</a>.</p>
 </div>
 </section>
 
@@ -514,7 +517,7 @@ ranca = f'''
 <h2>Trei ediții, trei povești</h2>
 <div class="povesti" style="margin-top:24px">
 <div class="poveste"><h3>2011 · Furtuna de pe creastă</h3><p>La scurt timp după start, un fulger a lovit chiar zona traseului din golul alpin. Am oprit cursa la Vârful Păpușa și l-am anunțat acolo pe primul sosit, Marian Frunzeanu, că a câștigat. Salvamont Gorj i-a ajutat pe concurenții prinși pe munte. <a href="#t-stana">Povestea de la stână →</a></p></div>
-<div class="poveste"><h3>2012 · Traseul refăcut</h3><p>Am scos coborârea spre Peștera Muierii, pe care în 2011 aproape nimeni n-o putuse face pe bicicletă, și urcarea cu bicicleta împinsă de la finalul traseului Classic. Am pregătit și o variantă pentru vreme rea.</p></div>
+<div class="poveste"><h3>2012 · Traseul refăcut</h3><p>Am scos coborârea spre Peștera Muierilor, pe care în 2011 aproape nimeni n-o putuse face pe bicicletă, și urcarea cu bicicleta împinsă de la finalul traseului Classic. Am pregătit și o variantă pentru vreme rea.</p></div>
 <div class="poveste"><h3>2013 · De la 30°C la 8°C</h3><p>La start au fost 234 de cicliști, iar 202 au ajuns la sosire. Jos, lângă Peștera Muierilor, erau în jur de 30°C, iar pe platoul Parângului doar 8°C, cu ploaie pe urcare. Cei de elită au terminat în 2–3 ore. Ultimul concurent a trecut linia după 7 ore și 41 de minute, dar a terminat.</p></div>
 </div>
 </section>
@@ -524,7 +527,7 @@ ranca = f'''
 <h2 id="t-stana">Furtuna și focul de la stână</h2>
 <div class="doua" style="margin-top:24px">
 <div>
-<p>Prima ediție a pornit de pe pârtia de schi din Rânca. Cicliștii au urcat spre releu, au coborât pe o potecă tehnică spre Peștera Muierii, au trecut pe la primul punct de alimentare și au început urcarea lungă înapoi spre creastă, de la vreo 500 de metri până pe la 2.200 de metri.</p>
+<p>Prima ediție a pornit de pe pârtia de schi din Rânca. Cicliștii au urcat spre releu, au coborât pe o potecă tehnică spre Peștera Muierilor, au trecut pe la primul punct de alimentare și au început urcarea lungă înapoi spre creastă, de la vreo 500 de metri până pe la 2.200 de metri.</p>
 <p>Aproape de al doilea punct de alimentare a venit furtuna: tunete, o ploaie zdravănă, apoi grindină măruntă, cu fulgere de jur împrejur. Concurenții s-au strâns lângă ATV-urile Salvamont, înveliți în folii izotermice aurii.</p>
 <p>Carlos, salvamontistul de acolo, i-a trimis câteva sute de metri mai jos, la o stână. Ciobanii aveau deja focul aprins și i-au primit înăuntru. Acolo, uzi și înfrigurați, cicliștii au stat cam două ore la căldură, cu povești și glume, până s-a potolit vremea.</p>
 <p>Noi am oprit cursa și am mutat sosirea la al doilea punct de alimentare. Cei care trecuseră de el înainte de furtună și-au păstrat timpii. Cei adăpostiți au fost clasați după ei, în ordinea în care ajunseseră, la 30 de secunde unul de altul. După ploaie, vreo 14 cicliști au urcat totuși împreună până pe creastă, de plăcere. Ziua s-a încheiat jos, cu pastramă de oaie și mămăligă cu brânză.</p>
@@ -664,7 +667,7 @@ slanic = f'''
 <table>
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
 <tbody>
-<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Jugănaru și Doina Țiței, care fusese a doua în 2013</td></tr>
+<tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Jugănaru și Doina Țiței</td></tr>
 <tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Arpad Kelemen și Deborah Faoro</td></tr>
 </tbody>
 </table>
@@ -793,7 +796,7 @@ rezultate = f'''
 <section class="cutie antet-pagina">
 <p class="supratitlu">Rezultate</p>
 <h1>Câștigători și participanți</h1>
-<p class="introducere text-gri">Pe scurt, pentru fiecare ediție: data, câți au fost la start și cine a câștigat, acolo unde avem clasamentul. Clasamentele complete, pe categorii, le adăugăm pe măsură ce le scoatem din arhivă.</p>
+<p class="introducere text-gri">Pe scurt, pentru fiecare ediție: data, câți au fost la start și cine a câștigat.</p>
 <p class="text-gri">Clasamentele complete din 2017 sunt la Cronometraj.ro: <a href="https://cronometraj.racetecresults.com/results.aspx?CId=16648&amp;RId=124" rel="noopener">MTB</a> și <a href="https://cronometraj.racetecresults.com/results.aspx?CId=16648&amp;RId=123" rel="noopener">alergare</a>.</p>
 </section>
 

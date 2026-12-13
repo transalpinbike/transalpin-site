@@ -35,6 +35,38 @@ document.addEventListener('keydown', function (ev) {
   }
 
   var acordSesiune = citeste();
+  var originale = [];   // ce era în fiecare clip înainte de pornire: [clip, html]
+
+  // La retragerea acordului, playerele deja pornite dispar și revin pozele de previzualizare.
+  function opresteClipuri() {
+    for (var i = 0; i < originale.length; i++) {
+      var clip = originale[i][0];
+      if (clip.querySelector('iframe')) { clip.innerHTML = originale[i][1]; clip.classList.remove('intreaba'); }
+    }
+    originale = [];
+  }
+
+  // Bannerul stă fix jos: îi facem loc la finalul paginii și nu-l lăsăm să acopere elementul cu focus.
+  function banner() { return document.getElementById('banner-acord'); }
+  function rezervaLoc() {
+    var b = banner(), h = (b && !b.hidden) ? b.offsetHeight + 24 : 0;
+    document.body.style.paddingBottom = h ? h + 'px' : '';
+    document.documentElement.style.scrollPaddingBottom = h ? h + 'px' : '';
+  }
+  function arataBanner() {
+    var b = banner();
+    if (!b) return false;
+    b.hidden = false;
+    rezervaLoc();
+    return true;
+  }
+  document.addEventListener('focusin', function (ev) {
+    var b = banner();
+    if (!b || b.hidden || b.contains(ev.target)) return;
+    var jos = ev.target.getBoundingClientRect().bottom, sus = b.getBoundingClientRect().top;
+    if (jos > sus - 8) window.scrollBy(0, jos - sus + 16);
+  });
+  window.addEventListener('resize', rezervaLoc);
 
   function pornesteClip(clip) {
     var id = clip.getAttribute('data-youtube');
@@ -45,14 +77,16 @@ document.addEventListener('keydown', function (ev) {
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
     iframe.allowFullscreen = true;
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    originale.push([clip, clip.innerHTML]);
     clip.innerHTML = '';
     clip.appendChild(iframe);
     iframe.focus();
   }
 
   function ascundeBanner() {
-    var b = document.getElementById('banner-acord');
+    var b = banner();
     if (b) b.hidden = true;
+    rezervaLoc();
   }
 
   function accepta() {
@@ -63,6 +97,7 @@ document.addEventListener('keydown', function (ev) {
   function refuza() {
     acordSesiune = 'nu';
     scrie('nu');
+    opresteClipuri();
     ascundeBanner();
   }
 
@@ -93,17 +128,23 @@ document.addEventListener('keydown', function (ev) {
     } else if (actiune === 'setari') {
       scrie(null);
       acordSesiune = null;
-      var banner = document.getElementById('banner-acord');
-      if (banner) { banner.hidden = false; var x = banner.querySelector('button'); if (x) x.focus(); }
+      opresteClipuri();
+      if (arataBanner()) { var x = banner().querySelector('button'); if (x) x.focus(); }
       else alert(T.sters);
     }
   });
 
   // Bannerul apare doar pe paginile cu clipuri și doar dacă vizitatorul nu a ales încă.
-  if (document.querySelector('.clip') && acordSesiune === null) {
-    var banner = document.getElementById('banner-acord');
-    if (banner) banner.hidden = false;
-  }
+  if (document.querySelector('.clip') && acordSesiune === null) arataBanner();
+
+  // Alegerea făcută în altă filă se aplică și aici: la refuz sau ștergere, playerele se opresc.
+  window.addEventListener('storage', function (ev) {
+    if (ev.key !== CHEIE && ev.key !== null) return;
+    acordSesiune = citeste();
+    if (acordSesiune !== 'da') opresteClipuri();
+    if (acordSesiune === null && document.querySelector('.clip')) arataBanner();
+    else if (acordSesiune !== null) ascundeBanner();
+  });
 })();
 
 /* Pozele din capul primei pagini se schimbă singure; se pot opri cu butonul de pauză. */

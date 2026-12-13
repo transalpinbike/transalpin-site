@@ -78,6 +78,32 @@ try:
             if pg.is_visible('#banner-acord'): probleme.append(f'{nume}: bannerul rămâne după acord')
             pg.reload(wait_until='networkidle')
             if pg.is_visible('#banner-acord'): probleme.append(f'{nume}: acordul nu se ține minte')
+            # retragerea acordului oprește playerul pornit, și în pagina curentă, și în altă filă
+            alta = ctx.new_page()
+            alta.route('**/*youtube-nocookie.com/**', lambda r: r.fulfill(status=200, body='<html><body>player</body></html>', content_type='text/html'))
+            alta.goto(BASE + '/galerie/', wait_until='networkidle')
+            alta.locator('.clip .clip-pornire').first.click()
+            if alta.locator('.clip iframe').count() != 1: probleme.append(f'{nume}: clipul nu pornește în a doua filă')
+            pg.goto(BASE + '/targu-ocna/', wait_until='networkidle')
+            pg.locator('.clip .clip-pornire').first.click()
+            pg.click('footer [data-actiune=setari]')
+            if pg.locator('.clip iframe').count(): probleme.append(f'{nume}: playerul rămâne după retragerea acordului')
+            pg.click('#banner-acord [data-actiune=refuza]')
+            alta.wait_for_timeout(300)
+            if alta.locator('.clip iframe').count(): probleme.append(f'{nume}: playerul din cealaltă filă rămâne după refuz')
+            alta.close()
+            # bannerul nu acoperă elementul cu focus
+            pg.evaluate("localStorage.removeItem('transalpin-acord-youtube')")
+            pg.goto(BASE + '/', wait_until='networkidle')
+            acoperite = []
+            for _ in range(25):
+                pg.keyboard.press('Tab')
+                r = pg.evaluate('''()=>{const b=document.getElementById("banner-acord"),e=document.activeElement;
+                    if(b.hidden||b.contains(e))return null;const a=e.getBoundingClientRect(),c=b.getBoundingClientRect();
+                    return a.bottom>c.top&&a.top<c.bottom?(e.textContent||e.getAttribute("aria-label")||"").trim().slice(0,25):null}''')
+                if r: acoperite.append(r)
+            if acoperite: probleme.append(f'{nume}: bannerul acoperă focusul pe {acoperite[:4]}')
+            pg.evaluate("localStorage.setItem('transalpin-acord-youtube','da')")
             # versiunile în engleză și olandeză
             for cale in PAGINI:
                 limba = cale.split('/')[1] if cale.startswith(('/en/', '/nl/')) else 'ro'

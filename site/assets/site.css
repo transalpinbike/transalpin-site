@@ -235,3 +235,10 @@ table.stivuit td::before{content:attr(data-eticheta);font-size:12px;line-height:
 table.stivuit td:first-child{font-weight:600}
 .intunecat table.stivuit td::before{color:var(--gri-deschis)}
 }
+
+/* Focus vizibil pe fundalul închis al bannerului și al acordului din clipuri */
+.banner-acord :focus-visible,.clip-acord :focus-visible{outline-color:var(--piersica)}
+/* Creditul fotografului sub poza din cardurile de concurs */
+.card-credit{margin:0;padding:8px 24px 0;font-size:13px;color:var(--gri)}
+.card.intunecat .card-credit{color:var(--gri-deschis)}
+.erou :focus-visible{outline-color:var(--piersica)}
