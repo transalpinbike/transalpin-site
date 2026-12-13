@@ -293,6 +293,7 @@ acasa = f'''
 <div class="butoane"><a class="buton buton-plin" href="#concursuri">Vezi concursurile</a><a class="buton buton-contur" href="/despre/">Povestea noastră</a></div>
 </div>
 </div>
+<p class="erou-credit" aria-hidden="true">{EROU_POZE[0][2]}</p>
 </section>
 
 <section class="cutie" aria-label="În cifre">
@@ -382,7 +383,7 @@ acasa = f'''
 <h2 id="t-galerie">Galerie</h2>
 <div class="galerie">
 {figura('piata-primariei-2014', 'Piața Primăriei din Târgu Ocna văzută de sus, în ziua concursului', 'Foto Cristian Vasile · Târgu Ocna 2014')}
-{figura('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului', 'Rânca 2011')}
+{figura('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului', 'Rânca 2011 · Arhiva TransAlpin Bike')}
 {figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal, printre flori galbene', 'Foto Mihai Deneș · Târgu Ocna 2015')}
 {figura('start-mtb-2014', 'Startul cursei MTB din Piața Primăriei', 'Foto Cristian Vasile · Târgu Ocna 2014')}
 {figura('ranca-pluton-2013', 'Pluton de concurenți la urcare, Rânca 2013', 'Foto Petruț Floroiu · Rânca 2013')}
@@ -413,7 +414,7 @@ despre = f'''
 </div>
 <figure>
 {img('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului, la prima ediție', 'rotunjit', mic=False, lazy=False)}
-<figcaption>Prima ediție, Rânca 2011</figcaption>
+<figcaption>Prima ediție, Rânca 2011 · Arhiva TransAlpin Bike</figcaption>
 </figure>
 </section>
 
@@ -536,11 +537,11 @@ ranca = f'''
 {figura('stana-2011-focul', 'Cicliști în jurul focului, în stâna de pe munte', 'Focul din stână · Arhiva TransAlpin Bike, 2011', mic=False)}
 </div>
 <div class="galerie" style="margin-top:32px">
-{figura('stana-2011-folii-atv', 'Concurenți înveliți în folii izotermice, lângă un ATV Salvamont', 'Adăpost lângă ATV-ul Salvamont')}
-{figura('stana-2011-folii-grup', 'Grup de cicliști înveliți într-o folie aurie, sub brazi, în ploaie', 'La al doilea punct de alimentare')}
-{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână, cu bicicletele sprijinite de perete', 'Sosirea la stână')}
-{figura('stana-2011-in-stana', 'Cicliști zâmbind, la căldură, în stâna ciobanilor', 'La căldură, în stână')}
-{figura('stana-2011-plecarea', 'Cicliștii se pregătesc de plecare după ploaie, pe drumul forestier', 'După ploaie')}
+{figura('stana-2011-folii-atv', 'Concurenți înveliți în folii izotermice, lângă un ATV Salvamont', 'Adăpost lângă ATV-ul Salvamont · Arhiva TransAlpin Bike')}
+{figura('stana-2011-folii-grup', 'Grup de cicliști înveliți într-o folie aurie, sub brazi, în ploaie', 'La al doilea punct de alimentare · Arhiva TransAlpin Bike')}
+{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână, cu bicicletele sprijinite de perete', 'Sosirea la stână · Arhiva TransAlpin Bike')}
+{figura('stana-2011-in-stana', 'Cicliști zâmbind, la căldură, în stâna ciobanilor', 'La căldură, în stână · Arhiva TransAlpin Bike')}
+{figura('stana-2011-plecarea', 'Cicliștii se pregătesc de plecare după ploaie, pe drumul forestier', 'După ploaie · Arhiva TransAlpin Bike')}
 </div>
 <p class="mic text-gri" style="margin-top:12px">Fotografii din arhiva asociației, 2011.</p>
 </section>
@@ -887,12 +888,12 @@ galerie = f'''
 <section class="cutie" style="padding-bottom:56px">
 <h2>TransAlpin Bike Marathon · Rânca</h2>
 <div class="galerie">
-{figura('stana-2011-focul', 'Cicliști în jurul focului, în stâna de pe munte', 'Focul din stână · 2011')}
-{figura('stana-2011-folii-grup', 'Cicliști înveliți în folie aurie, în ploaie', 'Furtuna de pe creastă · 2011')}
-{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână', 'Sosirea la stână · 2011')}
+{figura('stana-2011-focul', 'Cicliști în jurul focului, în stâna de pe munte', 'Focul din stână · 2011 · Arhiva TransAlpin Bike')}
+{figura('stana-2011-folii-grup', 'Cicliști înveliți în folie aurie, în ploaie', 'Furtuna de pe creastă · 2011 · Arhiva TransAlpin Bike')}
+{figura('stana-2011-folie-aurie', 'Ciclist în folie aurie, lângă stână', 'Sosirea la stână · 2011 · Arhiva TransAlpin Bike')}
 {figura('ranca-pluton-2013', 'Pluton de concurenți la urcare', 'Foto Petruț Floroiu · 2013')}
 {figura('ranca-marcaj-2013', 'Marcaj pe creasta Parângului', 'Foto Dragoș Constantin · 2013')}
-{figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011')}
+{figura('ranca-2011', 'Pluton pe platoul de sub creastă', 'Prima ediție, 2011 · Arhiva TransAlpin Bike')}
 </div>
 </section>
 

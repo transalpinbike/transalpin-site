@@ -242,3 +242,6 @@ table.stivuit td:first-child{font-weight:600}
 .card-credit{margin:0;padding:8px 24px 0;font-size:13px;color:var(--gri)}
 .card.intunecat .card-credit{color:var(--gri-deschis)}
 .erou :focus-visible{outline-color:var(--piersica)}
+/* Numele fotografului din slideshow stă sub poză; legendele din poze rămân doar pentru cititoarele de ecran */
+.erou .credit{width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;top:auto;right:auto}
+.erou-credit{margin:8px 2px 0;font-size:13px;color:var(--gri);text-align:right;min-height:1.4em}

@@ -155,6 +155,7 @@ document.addEventListener('keydown', function (ev) {
   var erou = cutie.parentNode;
   var puncte = erou.querySelectorAll('.erou-punct');
   var pauza = erou.querySelector('.erou-pauza');
+  var credit = erou.parentNode.querySelector('.erou-credit');   // numele fotografului, sub poză
   var curent = 0, timer = null, opritDeVizitator = false;
   var faraMiscare = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -174,6 +175,8 @@ document.addEventListener('keydown', function (ev) {
     curent = (i + slides.length) % slides.length;
     slides[curent].classList.add('activ');
     slides[curent].removeAttribute('aria-hidden');
+    var leg = slides[curent].querySelector('figcaption');
+    if (credit && leg) credit.textContent = leg.textContent;
     puncte[curent].setAttribute('aria-current', 'true');
   }
   function porneste() {
