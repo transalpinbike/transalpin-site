@@ -1,7 +1,8 @@
 """Generează paginile site-ului transalpin.ro în folderul ../site.
 Paginile au antet, subsol și banner comune; conținutul fiecărei pagini e mai jos."""
-import os, html, hashlib
+import os, html, hashlib, re, json
 import sys
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from limbi import buton as buton_limba, alternative
 
@@ -35,16 +36,67 @@ SIGLA = ('<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" foc
 def e(s):
     return html.escape(s, quote=True)
 
-def img(nume, alt, cls='', mic=False, lazy=True, extra=''):
-    f = f'/assets/img/{nume}{"-640" if mic else ""}.jpg'
-    c = f' class="{cls}"' if cls else ''
-    l = ' loading="lazy" decoding="async"' if lazy else ''
-    return f'<img src="{f}" alt="{e(alt)}"{c}{l}{extra}>'
+_DIM = {}
 
-def figura(nume, alt, credit, cls='', mic=True, extra_fig=''):
+def dimensiuni(cale):
+    """Lățimea și înălțimea unei poze de pe site, ca browserul să-i păstreze locul până se încarcă."""
+    if cale not in _DIM:
+        with Image.open(os.path.join(OUT, cale.lstrip('/'))) as im:
+            _DIM[cale] = im.size
+    return _DIM[cale]
+
+def exista(cale):
+    return os.path.exists(os.path.join(OUT, cale.lstrip('/')))
+
+# o imagine transparentă de 1 pixel, pusă în locul pozelor care se încarcă mai târziu
+GOL = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+def img(nume, alt, cls='', mic=False, lazy=True, extra='', amanat=False, sizes='(max-width: 960px) 100vw, 50vw'):
+    """amanat=True: poza se încarcă din script abia când e nevoie de ea (slideshow-ul din prima pagină)."""
+    f = f'/assets/img/{nume}{"-640" if mic else ""}.jpg'
+    w, h = dimensiuni(f)
+    srcset = ''
+    if not mic:
+        # variantele mai mici, pentru telefoane
+        variante = [(f'/assets/img/{nume}-{x}.jpg') for x in (640, 800)]
+        variante = [v for v in variante if exista(v) and dimensiuni(v)[0] < w]
+        if variante:
+            srcset = ', '.join(f'{v} {dimensiuni(v)[0]}w' for v in variante) + f', {f} {w}w'
+    c = f' class="{cls}"' if cls else ''
+    l = ' loading="lazy" decoding="async"' if lazy and not amanat else ''
+    if amanat:
+        s = f' src="{GOL}" data-src="{f}"' + (f' data-srcset="{srcset}" sizes="{sizes}"' if srcset else '')
+    else:
+        s = f' src="{f}"' + (f' srcset="{srcset}" sizes="{sizes}"' if srcset else '')
+    return f'<img{s} alt="{e(alt)}" width="{w}" height="{h}"{c}{l}{extra}>'
+
+def figura(nume, alt, credit, cls='', mic=True, extra_fig='', lazy=True, prioritar=False):
+    """prioritar=True: poza mare din capul paginii, cerută prima."""
     if 'mare' in extra_fig: mic = False
-    return (f'<figure{extra_fig}>{img(nume, alt, "rotunjit " + cls, mic=mic)}'
+    extra = ' fetchpriority="high"' if prioritar else ''
+    return (f'<figure{extra_fig}>{img(nume, alt, "rotunjit " + cls, mic=mic, lazy=lazy and not prioritar, extra=extra)}'
             f'<figcaption>{credit}</figcaption></figure>')
+
+
+def eticheteaza_tabele(h):
+    """Pe telefon, rândurile tabelelor devin fișe: fiecare celulă primește numele coloanei,
+    ca să se vadă tot fără derulare laterală (stilul e în site.css, la table.stivuit)."""
+    def tabel(m):
+        t = m.group(0)
+        if '<thead>' not in t:
+            return t
+        cap, rest = t.split('</thead>', 1)
+        coloane = [re.sub(r'<[^>]+>', '', x).strip() for x in re.findall(r'<th[^>]*>(.*?)</th>', cap, re.S)]
+        def rand(mr):
+            i = [-1]
+            def celula(_):
+                i[0] += 1
+                return f'<td data-eticheta="{e(coloane[i[0]])}">' if i[0] < len(coloane) else '<td>'
+            return re.sub(r'<td>', celula, mr.group(0))
+        rest = re.sub(r'<tr>.*?</tr>', rand, rest, flags=re.S)
+        cap = cap.replace('<table>', '<table class="stivuit">', 1)
+        return cap + '</thead>' + rest
+    return re.sub(r'<table[^>]*>.*?</table>', tabel, h, flags=re.S)
 
 def clip(yt, titlu, poster, poster_alt, legenda):
     return f'''<div>
@@ -96,6 +148,11 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
     meniu = ''.join(
         '<li><a href="' + h + '"' + (' aria-current="page"' if h == activ else '') + '>' + t + '</a></li>' for h, t in MENIU)
     titlu_complet = titlu if titlu.startswith('TransAlpin Bike') else f'{titlu} · TransAlpin Bike'
+    continut = eticheteaza_tabele(continut)
+    e404 = cale == '/404.html'
+    extra_cap = '<meta name="robots" content="noindex">\n' if e404 else ''
+    if cale == '/':
+        extra_cap += '<script type="application/ld+json">' + json.dumps(DATE_ASOCIATIE, ensure_ascii=False) + '</script>\n'
     doc = f'''<!doctype html>
 <html lang="ro">
 <head>
@@ -112,13 +169,15 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMENIU}/assets/img/{og}.jpg">
 <meta name="theme-color" content="#121417">
+{extra_cap}<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css?v={V_CSS}">
 <script src="/assets/site.js?v={V_JS}" defer></script>
 </head>
-<body>
+<body{' data-404' if e404 else ''}>
 <a class="sari" href="#continut">Sari la conținut</a>
 <header class="cutie antet">
 <a class="sigla" href="/"><img src="/assets/img/transalpin-logo.png" alt="TransAlpin" width="142" height="64"></a>
@@ -176,6 +235,22 @@ def pagina(cale, titlu, descriere, continut, activ=None, og='og'):
 
 PAGINI = []
 
+# Datele asociației pentru Google (schema.org), doar pe prima pagină
+DATE_ASOCIATIE = {
+    '@context': 'https://schema.org',
+    '@type': 'SportsOrganization',
+    'name': 'Asociația Sportivă TransAlpin Bike',
+    'alternateName': 'TransAlpin Bike',
+    'url': DOMENIU + '/',
+    'logo': DOMENIU + '/assets/img/transalpin-logo.png',
+    'email': EMAIL,
+    'foundingDate': '2011',
+    'sport': ['Mountain biking', 'Trail running'],
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Str. Tudor Vladimirescu nr. 89A',
+                'addressLocality': 'Târgu Jiu', 'addressRegion': 'Gorj', 'addressCountry': 'RO'},
+    'sameAs': [FB_ASOC, FB_SALINE, YOUTUBE],
+}
+
 
 # Pozele din capul primei pagini, în ordinea în care se schimbă: (fișier, descriere, credit)
 EROU_POZE = [
@@ -193,8 +268,10 @@ def erou_poze():
     slides = []
     for i, (nume, alt, credit) in enumerate(EROU_POZE):
         extra = ' fetchpriority="high"' if i == 0 else ''
+        # doar prima poză se încarcă odată cu pagina; celelalte le cere scriptul, cu o poză înainte
         slides.append(f'<figure class="erou-slide{" activ" if i == 0 else ""}"{"" if i == 0 else " aria-hidden=\"true\""}>'
-                      f'{img(nume, alt, lazy=(i != 0), extra=extra)}<figcaption class="credit">{credit}</figcaption></figure>')
+                      f'{img(nume, alt, lazy=False, amanat=(i != 0), extra=extra, sizes="(max-width: 720px) 100vw, 1180px")}'
+                      f'<figcaption class="credit">{credit}</figcaption></figure>')
     if len(EROU_POZE) < 2:
         return '<div class="erou-poze">' + ''.join(slides) + '</div>'
     puncte = ''.join(f'<button type="button" class="erou-punct" aria-label="Poza {i+1} din {len(EROU_POZE)}"{" aria-current=\"true\"" if i == 0 else ""}></button>' for i in range(len(EROU_POZE)))
@@ -312,7 +389,7 @@ acasa = f'''
 </section>
 '''
 PAGINI.append(pagina('/', 'TransAlpin Bike — concursuri de mountain bike și alergare',
-    'Asociația Sportivă TransAlpin Bike organizează din 2011 concursuri de MTB și alergare: TransAlpin Bike Marathon la Rânca și concursurile din salinele Slănic Prahova și Târgu Ocna.',
+    'Asociația Sportivă TransAlpin Bike organizează din 2011 concursuri de MTB și alergare: maratonul de la Rânca și concursurile din salinele Slănic și Târgu Ocna.',
     acasa))
 
 # ---------------------------------------------------------------- Despre
@@ -332,7 +409,7 @@ despre = f'''
 <p>Între 2019 și 2021 activitatea s-a oprit din cauza pandemiei.</p>
 </div>
 <figure>
-{img('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului, la prima ediție', 'rotunjit', mic=False)}
+{img('ranca-2011', 'Pluton de cicliști pe platoul de sub creasta Parângului, la prima ediție', 'rotunjit', mic=False, lazy=False)}
 <figcaption>Prima ediție, Rânca 2011</figcaption>
 </figure>
 </section>
@@ -385,7 +462,7 @@ ranca = f'''
 <h1>TransAlpin Bike Marathon</h1>
 <p class="introducere text-gri">Maraton de mountain bike cu start și sosire în stațiunea Rânca, la 1.600 m. Traseul cobora prin păduri spre Baia de Fier, urma valea Galbenului, apoi urca pe creasta Parângului, peste 2.100 m.</p>
 </div>
-{figura('ranca-marcaj-2013', 'Săgeată portocalie de marcaj pe stâncă, pe creasta Parângului', 'Foto Dragoș Constantin · 2013', mic=False)}
+{figura('ranca-marcaj-2013', 'Săgeată portocalie de marcaj pe stâncă, pe creasta Parângului', 'Foto Dragoș Constantin · 2013', mic=False, prioritar=True)}
 </div>
 </section>
 
@@ -516,7 +593,7 @@ slanic = f'''
 <h1>Călătorie spre Centrul Pământului</h1>
 <p class="introducere text-gri">Cross-country în sala Unirea a Salinei Slănic, la 208 m adâncime. Pe 24 februarie 2013, aici s-a ținut primul concurs de mountain bike dintr-o salină din România.</p>
 </div>
-{figura('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul de sare al salinei', 'Foto Dragoș Constantin · 2015', mic=False)}
+{figura('slanic-2015-tunel-frontale', 'Cicliști cu frontalele aprinse în tunelul de sare al salinei', 'Foto Dragoș Constantin · 2015', mic=False, prioritar=True)}
 </div>
 </section>
 
@@ -588,7 +665,7 @@ slanic = f'''
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Ce s-a întâmplat</th></tr></thead>
 <tbody>
 <tr><td>a 2-a</td><td>duminică, 22 februarie 2015</td><td>300</td><td>Două manșe și o finală foarte disputată. Câștigători: Răzvan Jugănaru și Doina Țiței, care fusese a doua în 2013</td></tr>
-<tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Kelemen Arpad și Faoro Deborah</td></tr>
+<tr><td>prima</td><td>duminică, 24 februarie 2013</td><td>249 la start, din peste 400 de doritori</td><td>Primul concurs MTB într-o salină din România. Cei mai buni au făcut 7 ture. Câștigători: Arpad Kelemen și Deborah Faoro</td></tr>
 </tbody>
 </table>
 </div>
@@ -619,7 +696,7 @@ ocna = f'''
 <h1>Călătorie între Cer și Pământ</h1>
 <p class="introducere text-gri">Singurul cross-country din țară care trece și la suprafață, și în subteran. Pleci din Piața Primăriei, cobori 240 m prin tunelul minei, urci pe dealuri până la 533 m și revii în oraș. Tura are 15 km.</p>
 </div>
-{figura('tunel-trotus-2014', 'Ciclist în tunelul Minei Trotuș, pe traseul marcat cu bandă', 'Foto Cristian Vasile · 2014', mic=False)}
+{figura('tunel-trotus-2014', 'Ciclist în tunelul Minei Trotuș, pe traseul marcat cu bandă', 'Foto Cristian Vasile · 2014', mic=False, prioritar=True)}
 </div>
 </section>
 
@@ -742,11 +819,11 @@ rezultate = f'''
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
 <tr><td>a 6-a</td><td>septembrie 2018</td><td>peste 250</td><td>Elite masculin: Bogdan Duca</td></tr>
-<tr><td>a 5-a</td><td>iunie 2017</td><td>303: 191 la MTB, 80 la semimaraton, 32 la cros</td><td>MTB: Duca Bogdan, 4 ture în 2:36:16 · Fodor Emese, 2:42:29<br>Semimaraton 21 km: Ciorescu Octavian, 1:32:17 · Călugăru Andreea, 2:10:06<br>Cros 5 km: Maxim Tiberiu, 22:10 · Schiparieff Maria Cristina, 28:42</td></tr>
-<tr><td>a 4-a</td><td>octombrie 2016</td><td>226 de înscriși, 212 la start</td><td>General: Frunză Mihai, 2:14:43</td></tr>
-<tr><td>a 3-a</td><td>mai 2015</td><td>peste 200 la start</td><td>Elite masculin: Marius Petrache · Elite feminin: Fodor Emese</td></tr>
-<tr><td>a 2-a</td><td>iunie 2014</td><td>peste 100 la start</td><td>General masculin: Ferenc Ilyes · Feminin: Piringer Beata Adrienn</td></tr>
-<tr><td>prima</td><td>mai 2013</td><td>181 de înscriși, 160 la start</td><td>Elite masculin: Kelemen Arpad · Elite feminin: Piringer Beata · Open masculin: Dîrnescu Dorin · Open feminin: Săftiuc Ana</td></tr>
+<tr><td>a 5-a</td><td>iunie 2017</td><td>303: 191 la MTB, 80 la semimaraton, 32 la cros</td><td>MTB: Bogdan Duca, 4 ture în 2:36:16 · Emese Fodor, 2:42:29<br>Semimaraton 21 km: Octavian Ciorescu, 1:32:17 · Andreea Călugăru, 2:10:06<br>Cros 5 km: Tiberiu Maxim, 22:10 · Maria Cristina Schiparieff, 28:42</td></tr>
+<tr><td>a 4-a</td><td>octombrie 2016</td><td>226 de înscriși, 212 la start</td><td>General: Mihai Frunză, 2:14:43</td></tr>
+<tr><td>a 3-a</td><td>mai 2015</td><td>peste 200 la start</td><td>Elite masculin: Marius Petrache · Elite feminin: Emese Fodor</td></tr>
+<tr><td>a 2-a</td><td>iunie 2014</td><td>peste 100 la start</td><td>General masculin: Ferenc Ilyes · Feminin: Beata Adrienn Piringer</td></tr>
+<tr><td>prima</td><td>mai 2013</td><td>181 de înscriși, 160 la start</td><td>Elite masculin: Arpad Kelemen · Elite feminin: Beata Adrienn Piringer · Open masculin: Dorin Dîrnescu · Open feminin: Ana Săftiuc</td></tr>
 </tbody>
 </table>
 </div>
@@ -760,7 +837,7 @@ rezultate = f'''
 <thead><tr><th scope="col">Ediția</th><th scope="col">Data</th><th scope="col">Participanți</th><th scope="col">Câștigători</th></tr></thead>
 <tbody>
 <tr><td>a 2-a</td><td>februarie 2015</td><td>300</td><td>General masculin: Răzvan Jugănaru · Feminin: Doina Țiței</td></tr>
-<tr><td>prima</td><td>februarie 2013</td><td>249 la start</td><td>General masculin: Kelemen Arpad · Feminin: Faoro Deborah</td></tr>
+<tr><td>prima</td><td>februarie 2013</td><td>249 la start</td><td>General masculin: Arpad Kelemen · Feminin: Deborah Faoro</td></tr>
 </tbody>
 </table>
 </div>
@@ -783,9 +860,9 @@ galerie = f'''
 <section class="cutie" style="padding-bottom:56px">
 <h2>Călătorie între Cer și Pământ · Târgu Ocna</h2>
 <div class="galerie">
-{figura('tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunelul Minei Trotuș', 'Foto Daniel Colceru · 2018')}
-{figura('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', 'Foto Dan Mazilu · 2018')}
-{figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal', 'Foto Mihai Deneș · 2015')}
+{figura('tunel-trotus-2018', 'Concurent cu frontala aprinsă în tunelul Minei Trotuș', 'Foto Daniel Colceru · 2018', lazy=False)}
+{figura('targu-ocna-deal-2018', 'Ciclist pe dealul de deasupra orașului', 'Foto Dan Mazilu · 2018', lazy=False)}
+{figura('targu-ocna-deal-2015', 'Concurenți pe poteca de pe deal', 'Foto Mihai Deneș · 2015', lazy=False)}
 {figura('tunel-trotus-2014', 'Ciclist în tunel, pe traseul marcat', 'Foto Cristian Vasile · 2014')}
 {figura('piata-primariei-2014', 'Piața Primăriei văzută de sus', 'Foto Cristian Vasile · 2014')}
 {figura('start-mtb-2014', 'Startul cursei MTB', 'Foto Cristian Vasile · 2014')}

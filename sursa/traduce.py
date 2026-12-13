@@ -83,7 +83,10 @@ def pagina(sursa, cale, limba, dictionar, domeniu, lipsa):
     vechi = s.find('details', class_='limbi')
     vechi.replace_with(BeautifulSoup(buton(cale, limba), 'html.parser'))
 
-    dest = os.path.join(OUT_GLOBAL, limba, cale.strip('/'), 'index.html')
+    if cale == '/404.html':
+        dest = os.path.join(OUT_GLOBAL, limba, '404.html')
+    else:
+        dest = os.path.join(OUT_GLOBAL, limba, cale.strip('/'), 'index.html')
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, 'w', encoding='utf-8').write(str(s))
 
@@ -103,6 +106,8 @@ def main(out, domeniu, pagini):
         for cale in pagini:
             sursa = os.path.normpath(os.path.join(out, cale.strip('/'), 'index.html'))
             pagina(sursa, cale, limba, dictionar, domeniu, lipsa)
+        # pagina 404 în limba respectivă; site.js o arată pe adresele greșite din /en/ și /nl/
+        pagina(os.path.join(out, '404.html'), '/404.html', limba, dictionar, domeniu, lipsa)
         print(f'{limba}: {len(pagini)} pagini', '' if not lipsa else f'— {len(lipsa)} texte fără traducere:')
         json.dump(sorted(lipsa), open(f'/tmp/lipsa-{limba}.json', 'w'), ensure_ascii=False)  # LIPSA_JSON
         for t in sorted(lipsa):

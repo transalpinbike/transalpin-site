@@ -117,7 +117,16 @@ document.addEventListener('keydown', function (ev) {
   var curent = 0, timer = null, opritDeVizitator = false;
   var faraMiscare = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Pozele 2–8 au adresa în data-src și se încarcă doar când urmează să apară, ca prima să vină repede.
+  function incarca(i) {
+    var im = slides[(i + slides.length) % slides.length].querySelector('img[data-src]');
+    if (!im) return;
+    if (im.getAttribute('data-srcset')) { im.srcset = im.getAttribute('data-srcset'); im.removeAttribute('data-srcset'); }
+    im.src = im.getAttribute('data-src');
+    im.removeAttribute('data-src');
+  }
   function arata(i) {
+    incarca(i); incarca(i + 1);
     slides[curent].classList.remove('activ');
     slides[curent].setAttribute('aria-hidden', 'true');
     puncte[curent].removeAttribute('aria-current');
@@ -154,4 +163,25 @@ document.addEventListener('keydown', function (ev) {
   erou.addEventListener('focusin', opreste);
   erou.addEventListener('focusout', porneste);
   if (faraMiscare) seteazaPauza(true); else porneste();
+  // după ce s-a încărcat pagina, pregătim a doua poză
+  if (document.readyState === 'complete') incarca(1);
+  else window.addEventListener('load', function () { incarca(1); });
+})();
+
+/* Pagina 404: pe adresele din /en/ și /nl/ arată varianta în limba respectivă. */
+(function () {
+  if (!document.body || !document.body.hasAttribute('data-404') || !window.fetch || !window.DOMParser) return;
+  var m = location.pathname.match(/^\/(en|nl)\//);
+  if (!m || document.documentElement.lang === m[1]) return;
+  var corp = document.body;
+  corp.style.visibility = 'hidden';
+  var arata = function () { corp.style.visibility = ''; };
+  setTimeout(arata, 2000);
+  fetch('/' + m[1] + '/404.html').then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+    if (!t) return arata();
+    var d = new DOMParser().parseFromString(t, 'text/html');
+    document.documentElement.lang = m[1];
+    document.title = d.title;
+    corp.replaceWith(document.adoptNode(d.body));
+  }).catch(arata);
 })();

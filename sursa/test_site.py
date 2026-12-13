@@ -100,10 +100,35 @@ try:
             pg.click('details.limbi a[hreflang=nl]')
             pg.wait_for_load_state('domcontentloaded')
             if not pg.url.endswith('/nl/despre/'): probleme.append(f'{nume}: butonul de limbă nu duce la olandeză ({pg.url})')
+            # pe telefon, tabelele nu au voie să ascundă coloane în dreapta
+            if mobil:
+                for cale in ['/', '/rezultate/', '/maraton-ranca/', '/salina-slanic/', '/targu-ocna/', '/en/rezultate/', '/nl/rezultate/']:
+                    pg.goto(BASE + cale, wait_until='domcontentloaded')
+                    ascunse = pg.evaluate('[...document.querySelectorAll(".tabel-cutie")].filter(t=>t.scrollWidth>t.clientWidth+1).length')
+                    if ascunse: probleme.append(f'{nume} {cale}: {ascunse} tabele mai late decât ecranul')
+            # slideshow: la început se încarcă doar prima poză, a doua după încărcarea paginii
+            pg.goto(BASE + '/', wait_until='load')
+            pg.wait_for_timeout(300)
+            cerute = pg.evaluate('[...document.querySelectorAll(".erou-slide img")].filter(i=>!i.hasAttribute("data-src")).length')
+            if cerute != 2: probleme.append(f'{nume}: slideshow-ul a cerut {cerute} poze la început, nu 2')
+            pg.click('.erou-sageata[data-pas="1"]') if mobil else pg.click('.erou-punct >> nth=4')
+            pg.wait_for_timeout(1500)
+            if not pg.evaluate('(()=>{const i=document.querySelector(".erou-slide.activ img");return i.complete&&i.naturalWidth>1})()'):
+                probleme.append(f'{nume}: poza din slideshow nu apare după clic')
+            # pagina 404 în limba adresei
+            for l, titlu in (('ro', 'Ai ieșit de pe traseu'), ('en', "You've gone off course"), ('nl', 'Je bent van de route geraakt')):
+                adresa = BASE + ('/' if l == 'ro' else f'/{l}/') + 'nu-exista/'
+                pg.route(adresa, lambda r: r.fulfill(status=404, path=os.path.join(SITE, '404.html'), content_type='text/html; charset=utf-8', headers={'content-security-policy': CSP}))
+                pg.goto(adresa, wait_until='networkidle')
+                pg.wait_for_timeout(300)
+                if pg.text_content('h1').strip() != titlu or pg.evaluate('document.documentElement.lang') != l:
+                    probleme.append(f'{nume}: pagina 404 nu e în {l} ({pg.text_content("h1")})')
             # linkuri interne
             for h in sorted(linkuri):
                 r = pg.request.get(BASE + h)
                 if r.status != 200: probleme.append(f'link rupt {h} -> {r.status}')
+            # cererile încă în zbor nu mai contează când închidem
+            ctx.unroute_all(behavior='ignoreErrors')
             ctx.close()
         br.close()
 finally:

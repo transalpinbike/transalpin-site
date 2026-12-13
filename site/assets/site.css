@@ -222,3 +222,16 @@ td.anulat{color:var(--rosu);font-weight:600}
 .erou .credit{text-shadow:0 1px 3px rgba(0,0,0,.9)}
 .erou-control .erou-sageata{display:none;font-size:28px;line-height:1}
 @media (max-width:720px){.erou-control .erou-punct{display:none}.erou-control .erou-sageata{display:flex}}
+
+/* Tabelele pe telefon: fiecare rând devine o fișă, cu numele coloanei lângă fiecare valoare */
+@media (max-width:720px){
+table.stivuit{min-width:0}
+table.stivuit thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+table.stivuit,table.stivuit tbody,table.stivuit tr,table.stivuit td,table.stivuit caption{display:block;width:100%}
+table.stivuit tr{border-bottom:1px solid var(--linie);padding:12px 0}
+table.stivuit tbody tr:first-child{border-top:2px solid var(--cerneala)}
+table.stivuit td{border:0;padding:4px 0;display:grid;grid-template-columns:minmax(6.5em,34%) 1fr;gap:12px}
+table.stivuit td::before{content:attr(data-eticheta);font-size:12px;line-height:1.9;letter-spacing:.06em;text-transform:uppercase;color:var(--gri)}
+table.stivuit td:first-child{font-weight:600}
+.intunecat table.stivuit td::before{color:var(--gri-deschis)}
+}

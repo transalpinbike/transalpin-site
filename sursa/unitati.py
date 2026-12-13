@@ -3,7 +3,7 @@ import glob, re, json
 from bs4 import BeautifulSoup, NavigableString, Comment
 INLINE = {'a','strong','em','b','i','span','abbr','small','br','time','code','sup','sub','u','mark','s'}
 LIT = re.compile('[A-Za-zĂÂÎȘȚăâîșț]')
-ATTR = ('alt','aria-label','title','data-titlu','placeholder')
+ATTR = ('alt','aria-label','title','data-titlu','placeholder','data-eticheta')
 
 def unitati(soup):
     units = []
